@@ -108,6 +108,30 @@ export const PORTFOLIO_DATA = {
           }
         ],
         implementationDetails: 'Engineered with asynchronous Python and Redis primitives. Utilizes lightweight coroutine workers that maintain non-blocking socket loops, achieving zero worker starvation.',
+        codeSnippet: {
+          language: 'python',
+          filename: 'task_dispatcher.py',
+          code: `class DistributedDispatcher:
+    def __init__(self, redis_pool: ConnectionPool, worker_concurrency: int = 50):
+        self.redis = Redis(connection_pool=redis_pool)
+        self.semaphore = asyncio.Semaphore(worker_concurrency)
+
+    async def dispatch_job(self, task: TaskPayload) -> JobResult:
+        # Acquire distributed lease lock with idempotency token
+        lock_key = f"lock:task:{task.id}"
+        acquired = await self.redis.set(lock_key, "active", nx=True, px=task.timeout_ms)
+        if not acquired:
+            return JobResult(task_id=task.id, status="DUPLICATE_IGNORED")
+
+        async with self.semaphore:
+            try:
+                result = await execute_worker_task(task)
+                await self.redis.set(f"status:{task.id}", "COMPLETED", px=86400000)
+                return result
+            except Exception as exc:
+                await handle_dead_letter_retry(task, exc)
+                raise`
+        },
         challenges: [],
         results: [],
         lessonsLearned: []
