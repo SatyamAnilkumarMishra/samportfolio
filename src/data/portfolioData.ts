@@ -148,6 +148,68 @@ export const PORTFOLIO_DATA = {
       }
     },
     {
+      id: 'doc-intel-pipeline',
+      number: '02',
+      title: 'Document Intelligence Pipeline',
+      tagline: 'Automated multi-modal ingestion, layout parsing & vector indexing pipeline',
+      category: 'backend',
+      description: 'An end-to-end distributed document processing pipeline engineered for high-volume PDF/OCR ingestion, layout hierarchy parsing, chunking, embedding generation, and intelligent querying.',
+      technologies: ['Python', 'Distributed Systems', 'RabbitMQ', 'Redis', 'Docker', 'PostgreSQL'],
+      githubUrl: 'https://github.com/satyam-mishra/doc-intel-pipeline',
+      caseStudy: {
+        problem: 'Complex enterprise documents containing multi-column tables, technical schematics, and embedded code blocks lose structure when parsed by traditional text extraction tools.',
+        requirements: [
+          'Layout-aware document structure extraction maintaining table grid hierarchies',
+          'Distributed task worker pipeline capable of scaling horizontally across CPU nodes',
+          'Automated dead-letter queue (DLQ) retry mechanisms for malformed PDF payloads',
+          'Comprehensive observability with OpenTelemetry tracing and Prometheus metrics'
+        ],
+        architectureOverview: 'PDF Ingestion API → RabbitMQ Work Queue → Worker Nodes (PdfPlumber + LayoutParser) → Table Markdown Transformer → Chunk Embedder → PostgreSQL Vector Store + S3 Storage.',
+        engineeringDecisions: [
+          {
+            title: 'Table Extraction via Markdown Matrix',
+            decision: 'Converted visual table cells directly into clean GFM markdown matrices before embedding.',
+            impact: 'Allowed LLM query engines to reason over exact row/column coordinates without tabular hallucination.'
+          },
+          {
+            title: 'Idempotent Pipeline State Machine',
+            decision: 'Persisted job processing status at every pipeline node transition.',
+            impact: 'Guaranteed 100% data recovery without duplicate chunk generation after worker node crash failures.'
+          }
+        ],
+        implementationDetails: 'Engineered with Python, Docker, and Redis. Features custom asynchronous worker routines that monitor CPU saturation and dynamically adjust batch sizes.',
+        codeSnippet: {
+          language: 'python',
+          filename: 'pipeline_stage.py',
+          code: `class DocumentPipelineStage(ABC):
+    @abstractmethod
+    async def process(self, payload: PipelinePayload) -> PipelinePayload:
+        pass
+
+class TableExtractionStage(DocumentPipelineStage):
+    async def process(self, payload: PipelinePayload) -> PipelinePayload:
+        tables = await parse_tables_async(payload.pdf_bytes)
+        markdown_tables = [table_to_gfm(t) for t in tables]
+        payload.metadata["parsed_tables"] = markdown_tables
+        payload.content += "\\n\\n" + "\\n\\n".join(markdown_tables)
+        return payload`
+        },
+        challenges: [
+          'Memory leaks in underlying C-bindings of PDF rendering libraries required process isolation techniques.',
+          'Handling arbitrary multi-page layout shifts across heterogeneous document types.'
+        ],
+        results: [
+          { metric: 'Parsing Accuracy', value: '97.8%', context: 'Table structure preservation rate' },
+          { metric: 'Throughput', value: '1,400 pgs/min', context: 'Across 4 scaled worker instances' },
+          { metric: 'Pipeline Fault Tolerance', value: '100%', context: 'Zero data loss during worker preemption' }
+        ],
+        lessonsLearned: [
+          'Layout structure is as critical as text content for downstream language model comprehension.',
+          'Decoupling ingestion queues from heavy processing stages is vital for stable system behavior.'
+        ]
+      }
+    },
+    {
       id: 'llm-eval-harness',
       number: '01',
       title: 'LLM Evaluation Harness',
@@ -286,67 +348,6 @@ export const PORTFOLIO_DATA = {
         lessonsLearned: [
           'Hybrid search (dense + sparse) is almost always mandatory for technical document retrieval.',
           'Re-ranking is the single highest-leverage optimization for RAG relevance.'
-        ]
-      }
-    },
-    {
-      id: 'doc-intel-pipeline',
-      number: '03',
-      title: 'Document Intelligence Pipeline',
-      tagline: 'Automated multi-modal ingestion, layout parsing & vector indexing pipeline',
-      description: 'An end-to-end distributed document processing pipeline engineered for high-volume PDF/OCR ingestion, layout hierarchy parsing, chunking, embedding generation, and intelligent querying.',
-      technologies: ['Python', 'NLP', 'Pipeline', 'Docker', 'Redis', 'PostgreSQL'],
-      githubUrl: 'https://github.com/satyam-mishra/doc-intel-pipeline',
-      caseStudy: {
-        problem: 'Complex enterprise documents containing multi-column tables, technical schematics, and embedded code blocks lose structure when parsed by traditional text extraction tools.',
-        requirements: [
-          'Layout-aware document structure extraction maintaining table grid hierarchies',
-          'Distributed task worker pipeline capable of scaling horizontally across CPU nodes',
-          'Automated dead-letter queue (DLQ) retry mechanisms for malformed PDF payloads',
-          'Comprehensive observability with OpenTelemetry tracing and Prometheus metrics'
-        ],
-        architectureOverview: 'PDF Ingestion API → RabbitMQ Work Queue → Worker Nodes (PdfPlumber + LayoutParser) → Table Markdown Transformer → Chunk Embedder → PostgreSQL Vector Store + S3 Storage.',
-        engineeringDecisions: [
-          {
-            title: 'Table Extraction via Markdown Matrix',
-            decision: 'Converted visual table cells directly into clean GFM markdown matrices before embedding.',
-            impact: 'Allowed LLM query engines to reason over exact row/column coordinates without tabular hallucination.'
-          },
-          {
-            title: 'Idempotent Pipeline State Machine',
-            decision: 'Persisted job processing status at every pipeline node transition.',
-            impact: 'Guaranteed 100% data recovery without duplicate chunk generation after worker node crash failures.'
-          }
-        ],
-        implementationDetails: 'Engineered with Python, Docker, and Redis. Features custom asynchronous worker routines that monitor CPU saturation and dynamically adjust batch sizes.',
-        codeSnippet: {
-          language: 'python',
-          filename: 'pipeline_stage.py',
-          code: `class DocumentPipelineStage(ABC):
-    @abstractmethod
-    async def process(self, payload: PipelinePayload) -> PipelinePayload:
-        pass
-
-class TableExtractionStage(DocumentPipelineStage):
-    async def process(self, payload: PipelinePayload) -> PipelinePayload:
-        tables = await parse_tables_async(payload.pdf_bytes)
-        markdown_tables = [table_to_gfm(t) for t in tables]
-        payload.metadata["parsed_tables"] = markdown_tables
-        payload.content += "\\n\\n" + "\\n\\n".join(markdown_tables)
-        return payload`
-        },
-        challenges: [
-          'Memory leaks in underlying C-bindings of PDF rendering libraries required process isolation techniques.',
-          'Handling arbitrary multi-page layout shifts across heterogeneous document types.'
-        ],
-        results: [
-          { metric: 'Parsing Accuracy', value: '97.8%', context: 'Table structure preservation rate' },
-          { metric: 'Throughput', value: '1,400 pgs/min', context: 'Across 4 scaled worker instances' },
-          { metric: 'Pipeline Fault Tolerance', value: '100%', context: 'Zero data loss during worker preemption' }
-        ],
-        lessonsLearned: [
-          'Layout structure is as critical as text content for downstream language model comprehension.',
-          'Decoupling ingestion queues from heavy processing stages is vital for stable system behavior.'
         ]
       }
     }
