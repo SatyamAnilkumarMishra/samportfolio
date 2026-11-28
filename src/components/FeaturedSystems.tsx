@@ -51,6 +51,52 @@ export const FeaturedSystems: React.FC = () => {
             ))}
           </div>
         </div>
+        {/* Right Column: Actions & Case Study Trigger */}
+        <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-4 pt-4 lg:pt-0 lg:border-l lg:border-[#20282D]/60 lg:pl-6">
+          <div className="font-mono text-xs text-[#5F696F] space-y-1">
+            <div>REGRESSION_TESTS: PASSED</div>
+            <div>STATUS: PRODUCTION_READY</div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="space-y-2.5 font-mono text-xs">
+            <button
+              onClick={() => setActiveProject(project)}
+              className="w-full bg-[#11171B] hover:bg-[#7CFF4F] text-[#F1F3F4] hover:text-[#080A0C] font-bold px-4 py-2.5 rounded border border-[#20282D] hover:border-[#7CFF4F] transition-all flex items-center justify-between group/btn"
+            >
+              <span className="flex items-center space-x-2">
+                <FileCode className="w-4 h-4 text-[#7CFF4F] group-hover/btn:text-[#080A0C]" />
+                <span>CASE STUDY</span>
+              </span>
+              <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+            </button>
+
+            <div className="flex gap-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-[#080A0C] hover:bg-[#11171B] text-[#9AA4AA] hover:text-[#F1F3F4] py-2 px-3 rounded border border-[#20282D] text-center flex items-center justify-center space-x-1.5 transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>CODE</span>
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-[#080A0C] hover:bg-[#11171B] text-[#53D8FF] py-2 px-3 rounded border border-[#20282D] text-center flex items-center justify-center space-x-1.5 transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>DEMO</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
