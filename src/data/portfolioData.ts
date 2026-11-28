@@ -15,6 +15,7 @@ export interface Project {
   number: string;
   title: string;
   tagline: string;
+  category: 'backend' | 'aiml';
   description: string;
   technologies: string[];
   githubUrl?: string;
@@ -80,6 +81,7 @@ export const PORTFOLIO_DATA = {
       number: '01',
       title: 'LLM Evaluation Harness',
       tagline: 'Framework-independent quality & regression testing engine',
+      category: 'aiml',
       description: 'A lightweight, zero-dependency framework-independent evaluation system built to measure LLM output quality, hallucination rate, prompt regression, and latency profiles across model updates.',
       technologies: ['Python', 'LLM', 'Evaluation', 'CLI', 'PyTest', 'AsyncIO'],
       githubUrl: 'https://github.com/satyam-mishra/llm-eval-harness',
@@ -154,6 +156,7 @@ export const PORTFOLIO_DATA = {
       number: '02',
       title: 'RAG Career Intelligence Platform',
       tagline: 'High-throughput retrieval-augmented search & grounded context engine',
+      category: 'aiml',
       description: 'A retrieval-augmented application combining document ingestion, hybrid vector search (dense + BM25 sparse keyword), re-ranking, and grounded LLM response generation.',
       technologies: ['FastAPI', 'RAG', 'Vector DB', 'LLM', 'Qdrant', 'Python'],
       githubUrl: 'https://github.com/satyam-mishra/rag-career-platform',
