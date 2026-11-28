@@ -187,6 +187,34 @@ export const FeaturedSystems: React.FC = () => {
           </div>
         )}
 
+        {/* SECTION 2: AI / ML Systems */}
+        {(activeCategory === 'all' || activeCategory === 'aiml') && (
+          <div id="aiml-systems" className={`space-y-6 ${activeCategory === 'all' ? 'pt-10' : 'pt-2'}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#20282D]/80 pb-3 gap-2">
+              <div className="flex items-center space-x-3">
+                <div className="p-1.5 bg-[#11171B] border border-[#20282D] rounded text-[#7CFF4F]">
+                  <BrainCircuit className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-mono text-[10px] text-[#7CFF4F] tracking-wider uppercase">
+                    DOMAIN_02 // LLM INFRASTRUCTURE & HYBRID SEARCH
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#F1F3F4] tracking-tight">
+                    AI & MACHINE LEARNING SYSTEMS
+                  </h3>
+                </div>
+              </div>
+              <div className="font-mono text-xs text-[#5F696F]">
+                {aimlProjects.length} PRODUCTION HARNESSES
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {aimlProjects.map(renderProjectCard)}
+            </div>
+          </div>
+        )}
+
         {/* Project System Cards */}
         <div className="space-y-6">
           {PORTFOLIO_DATA.projects.map((project) => (
