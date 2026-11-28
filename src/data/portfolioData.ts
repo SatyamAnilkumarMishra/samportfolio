@@ -95,8 +95,19 @@ export const PORTFOLIO_DATA = {
           'Distributed state recovery with automatic failover in <1.5s'
         ],
         architectureOverview: 'Ingestion API Gateway → Distributed Token-Bucket Throttler → Redis Cluster & RabbitMQ Partitioned Exchanges → Asynchronous Worker Pool (with heartbeat pinging) → PostgreSQL State Machine & DLQ → Prometheus / Grafana Observability Exporter.',
-        engineeringDecisions: [],
-        implementationDetails: "",
+        engineeringDecisions: [
+          {
+            title: 'Redis Redlock with Two-Phase Commit',
+            decision: 'Implemented distributed lease-based execution locks with millisecond TTL heartbeats.',
+            impact: 'Eliminated duplicate job executions across worker crashes without incurring heavy consensus overhead.'
+          },
+          {
+            title: 'Dynamic Backpressure via TCP Flow Windows',
+            decision: 'Exposed worker saturation metrics directly to upstream reverse-proxies to shed load at ingress.',
+            impact: 'Prevented queue thrashing and maintained P99 API response times under 15ms during 5x traffic spikes.'
+          }
+        ],
+        implementationDetails: 'Engineered with asynchronous Python and Redis primitives. Utilizes lightweight coroutine workers that maintain non-blocking socket loops, achieving zero worker starvation.',
         challenges: [],
         results: [],
         lessonsLearned: []
