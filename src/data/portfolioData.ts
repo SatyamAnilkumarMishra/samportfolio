@@ -77,6 +77,32 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: 'distributed-task-mesh',
+      number: '01',
+      title: 'Distributed Event Mesh & Task Orchestrator',
+      tagline: 'High-throughput idempotent job scheduler with lease locks & backpressure flow control',
+      category: 'backend',
+      description: 'A distributed, fault-tolerant job dispatching engine engineered with asynchronous worker pools, dynamic backpressure regulation, Redis-backed state replication, and dead-letter retry recovery.',
+      technologies: ['Python', 'Distributed Systems', 'Redis', 'RabbitMQ', 'AsyncIO', 'Docker', 'Prometheus'],
+      githubUrl: 'https://github.com/satyam-mishra/distributed-task-mesh',
+      liveUrl: 'https://mesh-demo.satyam.dev',
+      caseStudy: {
+        problem: 'Traditional task schedulers suffer from head-of-line blocking under burst traffic, worker preemptions causing duplicate execution, and lack of fine-grained backpressure signaling to upstream ingestion gateways.',
+        requirements: [
+          'Sub-5ms queue insertion and dispatch latency at 20,000+ jobs/sec',
+          'Strict exactly-once processing semantics through distributed idempotency locks',
+          'Dynamic token-bucket backpressure signaling to throttle ingestion upstream during worker saturation',
+          'Distributed state recovery with automatic failover in <1.5s'
+        ],
+        architectureOverview: 'Ingestion API Gateway → Distributed Token-Bucket Throttler → Redis Cluster & RabbitMQ Partitioned Exchanges → Asynchronous Worker Pool (with heartbeat pinging) → PostgreSQL State Machine & DLQ → Prometheus / Grafana Observability Exporter.',
+        engineeringDecisions: [],
+        implementationDetails: "",
+        challenges: [],
+        results: [],
+        lessonsLearned: []
+      }
+    },
+    {
       id: 'llm-eval-harness',
       number: '01',
       title: 'LLM Evaluation Harness',
