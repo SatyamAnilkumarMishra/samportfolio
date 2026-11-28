@@ -3,10 +3,14 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA, Project } from '@/data/portfolioData';
 import { CaseStudyModal } from './CaseStudyModal';
-import { Github, ExternalLink, FileCode, ArrowRight } from 'lucide-react';
+import { Github, ExternalLink, FileCode, ArrowRight, Server, BrainCircuit, Layers } from 'lucide-react';
 
 export const FeaturedSystems: React.FC = () => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [activeCategory, setActiveCategory] = useState<'all' | 'backend' | 'aiml'>('all');
+
+  const backendProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'backend');
+  const aimlProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'aiml');
 
   return (
     <section id="work" className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
