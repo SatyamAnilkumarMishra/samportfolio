@@ -117,8 +117,46 @@ export const FeaturedSystems: React.FC = () => {
             </h2>
           </div>
           <div className="font-mono text-xs text-[#5F696F]">
-            SYSTEM_COUNT: {PORTFOLIO_DATA.projects.length} ACTIVE_HARNESSES
+            SYSTEM_COUNT: {PORTFOLIO_DATA.projects.length} ACTIVE_HARNESSES // 2 CORE_DOMAINS
           </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2.5 font-mono text-xs">
+          <button
+            onClick={() => setActiveCategory('all')}
+            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
+              activeCategory === 'all'
+                ? 'bg-[#11171B] border-[#7CFF4F] text-[#7CFF4F] font-bold shadow-sm'
+                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#F1F3F4] hover:border-[#7CFF4F]/40'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>ALL SYSTEMS ({PORTFOLIO_DATA.projects.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveCategory('backend')}
+            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
+              activeCategory === 'backend'
+                ? 'bg-[#11171B] border-[#53D8FF] text-[#53D8FF] font-bold shadow-sm'
+                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#53D8FF] hover:border-[#53D8FF]/40'
+            }`}
+          >
+            <Server className="w-3.5 h-3.5" />
+            <span>BACKEND & DISTRIBUTED SYSTEMS ({backendProjects.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveCategory('aiml')}
+            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
+              activeCategory === 'aiml'
+                ? 'bg-[#11171B] border-[#7CFF4F] text-[#7CFF4F] font-bold shadow-sm'
+                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#7CFF4F] hover:border-[#7CFF4F]/40'
+            }`}
+          >
+            <BrainCircuit className="w-3.5 h-3.5" />
+            <span>AI / ML SYSTEMS ({aimlProjects.length})</span>
+          </button>
         </div>
 
         {/* Project System Cards */}
