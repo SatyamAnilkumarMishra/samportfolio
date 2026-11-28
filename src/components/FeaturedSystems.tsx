@@ -12,6 +12,33 @@ export const FeaturedSystems: React.FC = () => {
   const backendProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'backend');
   const aimlProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'aiml');
 
+  const renderProjectCard = (project: Project) => (
+    <div
+      key={project.id}
+      className="bg-[#0D1114] border border-[#20282D] hover:border-[#7CFF4F]/50 rounded-lg p-6 sm:p-8 transition-all duration-200 group hover:shadow-xl hover:shadow-[#7CFF4F]/5"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Number & Title & Description */}
+        <div className="lg:col-span-8 space-y-4">
+          {/* Top Bar: Number & Tagline */}
+          <div className="flex items-center space-x-3 font-mono text-xs">
+            <span className="bg-[#11171B] border border-[#20282D] text-[#7CFF4F] px-2.5 py-0.5 rounded font-bold">
+              SYSTEM_{project.number}
+            </span>
+            <span className="text-[#5F696F]">//</span>
+            <span className="text-[#9AA4AA]">{project.tagline}</span>
+          </div>
+
+          {/* Title */}
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#F1F3F4] group-hover:text-[#7CFF4F] transition-colors font-sans">
+            {project.title}
+          </h3>
+        </div>
+      </div>
+    </div>
+  );
+
+
   return (
     <section id="work" className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
