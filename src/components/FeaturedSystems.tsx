@@ -33,6 +33,23 @@ export const FeaturedSystems: React.FC = () => {
           <h3 className="text-2xl sm:text-3xl font-bold text-[#F1F3F4] group-hover:text-[#7CFF4F] transition-colors font-sans">
             {project.title}
           </h3>
+
+          {/* Description */}
+          <p className="text-sm text-[#9AA4AA] leading-relaxed max-w-2xl font-sans">
+            {project.description}
+          </p>
+
+          {/* Technology Badges */}
+          <div className="flex flex-wrap gap-2 pt-2 font-mono text-xs">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="bg-[#080A0C] border border-[#20282D] text-[#F1F3F4] px-2.5 py-1 rounded hover:border-[#7CFF4F]/30"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>
