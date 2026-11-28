@@ -159,6 +159,34 @@ export const FeaturedSystems: React.FC = () => {
           </button>
         </div>
 
+        {/* SECTION 1: Backend & Distributed Systems */}
+        {(activeCategory === 'all' || activeCategory === 'backend') && (
+          <div id="backend-systems" className="space-y-6 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#20282D]/80 pb-3 gap-2">
+              <div className="flex items-center space-x-3">
+                <div className="p-1.5 bg-[#11171B] border border-[#20282D] rounded text-[#53D8FF]">
+                  <Server className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-mono text-[10px] text-[#53D8FF] tracking-wider uppercase">
+                    DOMAIN_01 // ASYNC WORKERS & DISTRIBUTED INGESTION
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#F1F3F4] tracking-tight">
+                    BACKEND & DISTRIBUTED SYSTEMS
+                  </h3>
+                </div>
+              </div>
+              <div className="font-mono text-xs text-[#5F696F]">
+                {backendProjects.length} PRODUCTION HARNESSES
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {backendProjects.map(renderProjectCard)}
+            </div>
+          </div>
+        )}
+
         {/* Project System Cards */}
         <div className="space-y-6">
           {PORTFOLIO_DATA.projects.map((project) => (
