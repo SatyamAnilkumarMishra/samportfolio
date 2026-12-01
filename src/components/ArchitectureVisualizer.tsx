@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sliders, CheckCircle, Database, Cpu, ShieldCheck, ArrowRight, Activity, Terminal } from 'lucide-react';
+import { Sliders, CheckCircle, Database, ShieldCheck, ArrowRight, Terminal } from 'lucide-react';
 
 interface ArchStage {
   id: string;
@@ -65,7 +65,7 @@ export const ArchitectureVisualizer: React.FC = () => {
     
     {
       id: 'evaluation',
-      step: '06',
+      step: '05',
       name: 'EVALUATION',
       type: 'Grounding & Guardrails',
       icon: <ShieldCheck className="w-4 h-4 text-[#FFB84D]" />,
@@ -76,7 +76,7 @@ export const ArchitectureVisualizer: React.FC = () => {
     },
     {
       id: 'output',
-      step: '07',
+      step: '06',
       name: 'OUTPUT',
       type: 'SSE Streaming Endpoint',
       icon: <CheckCircle className="w-4 h-4 text-[#7CFF4F]" />,
@@ -97,20 +97,19 @@ export const ArchitectureVisualizer: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              02 // SYSTEM PIPELINE VISUALIZER
+              02 // SYSTEM ARCHITECTURE
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
-              ENTERPRISE AI PIPELINE ARCHITECTURE
+              AI &amp; RETRIEVAL PIPELINE
             </h2>
           </div>
-          <div className="font-mono text-xs text-[#9AA4AA] flex items-center space-x-2 bg-[#0D1114] px-3 py-1.5 rounded border border-[#20282D]">
-            <Activity className="w-3.5 h-3.5 text-[#7CFF4F] animate-pulse" />
-            <span>CLICK STAGE NODE TO INSPECT CONTRACT</span>
+          <div className="font-mono text-xs text-[#9AA4AA] bg-[#0D1114] px-3 py-1.5 rounded border border-[#20282D]">
+            Select a stage to inspect
           </div>
         </div>
 
         {/* Pipeline Horizontal Flow Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 relative">
           {stages.map((stg, i) => {
             const isSelected = activeStage.id === stg.id;
             return (
@@ -127,7 +126,7 @@ export const ArchitectureVisualizer: React.FC = () => {
                 >
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-[#5F696F]">STAGE_{stg.step}</span>
-                    {isSelected && <span className="w-1.5 h-1.5 bg-[#7CFF4F] rounded-full animate-ping"></span>}
+                    {isSelected && <span className="w-1.5 h-1.5 bg-[#7CFF4F] rounded-full"></span>}
                   </div>
 
                   <div className="space-y-1">
@@ -177,14 +176,14 @@ export const ArchitectureVisualizer: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 font-sans text-sm">
             <div className="space-y-2">
-              <div className="font-mono text-xs text-[#5F696F] uppercase">// STAGE EXECUTION CONTRACT</div>
+              <div className="font-mono text-xs text-[#5F696F] uppercase">// CONTRACT</div>
               <div className="bg-[#080A0C] border border-[#20282D] p-3 rounded text-[#7CFF4F] font-mono text-xs">
                 {activeStage.contract}
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="font-mono text-xs text-[#5F696F] uppercase">// TELEMETRY SUMMARY</div>
+              <div className="font-mono text-xs text-[#5F696F] uppercase">// DETAILS</div>
               <p className="text-[#9AA4AA] text-xs leading-relaxed">
                 {activeStage.details}
               </p>
