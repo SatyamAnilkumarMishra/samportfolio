@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { GitHubMetrics } from './GitHubMetrics';
-import { User, Terminal, Cpu, Upload } from 'lucide-react';
+import { User, Terminal } from 'lucide-react';
 import Image from 'next/image';
 
 export const AboutSection: React.FC = () => {
@@ -17,30 +17,27 @@ export const AboutSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              05 // SYSTEM ARCHITECT PROFILE
+              05 // ABOUT
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
               ABOUT SATYAM MISHRA
             </h2>
-          </div>
-          <div className="font-mono text-xs text-[#5F696F]">
-            SPECS // PRINCIPLES // METRICS
           </div>
         </div>
 
         {/* About Grid: Profile Image + Philosophy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Column: Photo / Placeholder Frame */}
+          {/* Left Column: Photo / Monogram Frame */}
           <div className="lg:col-span-4 bg-[#0D1114] border border-[#20282D] rounded-lg p-5 space-y-4">
             
             {/* Header bar */}
             <div className="flex items-center justify-between font-mono text-xs border-b border-[#20282D] pb-2 text-[#5F696F]">
               <span className="flex items-center gap-1.5 text-[#7CFF4F]">
                 <User className="w-3.5 h-3.5" />
-                AVATAR_FRAME
+                PROFILE
               </span>
-              <span>satyam-mishra.png</span>
+              <span>{PORTFOLIO_DATA.engineer.name}</span>
             </div>
 
             {/* Photo Box */}
@@ -54,19 +51,12 @@ export const AboutSection: React.FC = () => {
                   onError={() => setImgError(true)}
                 />
               ) : (
-                <div className="space-y-3 flex flex-col items-center justify-center h-full text-center px-4">
-                  <div className="p-4 bg-[#11171B] border border-[#20282D] rounded-full text-[#7CFF4F]">
-                    <Cpu className="w-10 h-10 animate-pulse" />
+                <div className="flex flex-col items-center justify-center h-full space-y-3">
+                  <div className="w-24 h-24 rounded-full bg-[#11171B] border border-[#20282D] flex items-center justify-center font-mono text-3xl font-extrabold text-[#7CFF4F]">
+                    SM
                   </div>
-                  <div className="font-mono text-xs font-bold text-[#F1F3F4]">
-                    ENGINEER PROFILE AVATAR
-                  </div>
-                  <div className="font-mono text-[11px] text-[#9AA4AA] max-w-xs leading-normal">
-                    Ready for image upload. Drop <code className="text-[#7CFF4F] bg-[#11171B] px-1 py-0.5 rounded">satyam-mishra.png</code> into the <code className="text-[#53D8FF] bg-[#11171B] px-1 py-0.5 rounded">public/</code> directory.
-                  </div>
-                  <div className="inline-flex items-center space-x-1 font-mono text-[10px] text-[#7CFF4F] bg-[#7CFF4F]/10 border border-[#7CFF4F]/30 px-2 py-0.5 rounded">
-                    <Upload className="w-3 h-3" />
-                    <span>SLOT READY</span>
+                  <div className="font-mono text-xs text-[#9AA4AA]">
+                    {PORTFOLIO_DATA.engineer.title}
                   </div>
                 </div>
               )}
