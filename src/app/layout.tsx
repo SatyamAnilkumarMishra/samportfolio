@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Satyam Mishra — Senior Software & AI Engineer',
-  description: 'Personal engineering workstation portfolio of Satyam Mishra. Software engineer focused on AI systems, backend infrastructure, LLM applications, and developer tooling.',
-  keywords: ['Satyam Mishra', 'Software Engineer', 'AI Systems', 'LLM Infrastructure', 'Backend Engineering', 'FastAPI', 'Python', 'Vector Search', 'RAG'],
+  title: 'Satyam Mishra — Software Engineer',
+  description: 'Software engineer focused on backend infrastructure, distributed systems, and AI/LLM applications.',
+  keywords: ['Satyam Mishra', 'Software Engineer', 'Backend Engineering', 'Distributed Systems', 'AI Systems', 'Python', 'FastAPI', 'RAG'],
   authors: [{ name: 'Satyam Mishra' }],
   openGraph: {
-    title: 'Satyam Mishra — Senior Software & AI Engineer',
-    description: 'Software engineer focused on AI systems, backend infrastructure, LLM applications, and developer tooling.',
+    title: 'Satyam Mishra — Software Engineer',
+    description: 'Software engineer focused on backend infrastructure, distributed systems, and AI/LLM applications.',
     url: 'https://satyam-mishra.dev',
-    siteName: 'Satyam Mishra Engineering OS',
+    siteName: 'Satyam Mishra',
     locale: 'en_US',
     type: 'website',
   },
