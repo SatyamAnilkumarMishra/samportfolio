@@ -82,7 +82,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     className="inline-flex items-center space-x-1.5 text-[#7CFF4F] hover:underline"
                   >
                     <Github className="w-4 h-4" />
-                    <span>View Repository ↗</span>
+                    <span>View Repository</span>
                   </a>
                 )}
                 {project.liveUrl && (
@@ -93,7 +93,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     className="inline-flex items-center space-x-1.5 text-[#53D8FF] hover:underline"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>Live Environment ↗</span>
+                    <span>Live Demo</span>
                   </a>
                 )}
               </div>
@@ -219,7 +219,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               <ul className="space-y-2 font-mono text-xs">
                 {caseStudy.lessonsLearned.map((lesson, idx) => (
                   <li key={idx} className="bg-[#080A0C] border border-[#20282D] p-3 rounded text-[#F1F3F4]">
-                    • {lesson}
+                    {lesson}
                   </li>
                 ))}
               </ul>
