@@ -3,11 +3,10 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA, Project } from '@/data/portfolioData';
 import { CaseStudyModal } from './CaseStudyModal';
-import { Github, ExternalLink, FileCode, ArrowRight, Server, BrainCircuit, Layers } from 'lucide-react';
+import { Github, ExternalLink, FileCode, ArrowRight, Server, BrainCircuit } from 'lucide-react';
 
 export const FeaturedSystems: React.FC = () => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [activeCategory, setActiveCategory] = useState<'all' | 'backend' | 'aiml'>('all');
 
   const backendProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'backend');
   const aimlProjects = PORTFOLIO_DATA.projects.filter((p) => p.category === 'aiml');
@@ -53,12 +52,7 @@ export const FeaturedSystems: React.FC = () => {
         </div>
 
         {/* Right Column: Actions & Case Study Trigger */}
-        <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-4 pt-4 lg:pt-0 lg:border-l lg:border-[#20282D]/60 lg:pl-6">
-          <div className="font-mono text-xs text-[#5F696F] space-y-1">
-            <div>REGRESSION_TESTS: PASSED</div>
-            <div>STATUS: PRODUCTION_READY</div>
-          </div>
-
+        <div className="lg:col-span-4 flex flex-col justify-center h-full space-y-4 pt-4 lg:pt-0 lg:border-l lg:border-[#20282D]/60 lg:pl-6">
           {/* Action Buttons */}
           <div className="space-y-2.5 font-mono text-xs">
             <button
@@ -103,124 +97,68 @@ export const FeaturedSystems: React.FC = () => {
   );
 
   return (
-    <section id="work" className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Main Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
-          <div>
-            <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              01 // PRODUCTION ARCHITECTURES
+    <>
+      {/* SECTION 1: Backend & Distributed Systems */}
+      <section id="work" className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
+        <div id="backend-systems" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
+            <div className="flex items-start space-x-3">
+              <div className="p-2 bg-[#11171B] border border-[#20282D] rounded text-[#53D8FF] mt-1">
+                <Server className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-mono text-xs text-[#53D8FF] tracking-widest uppercase mb-1">
+                  01.A // BACKEND &amp; DISTRIBUTED
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
+                  BACKEND &amp; DISTRIBUTED SYSTEMS
+                </h2>
+              </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
-              SELECTED SYSTEMS
-            </h2>
+            <div className="font-mono text-xs text-[#5F696F]">
+              {backendProjects.length} PROJECTS
+            </div>
           </div>
-          <div className="font-mono text-xs text-[#5F696F]">
-            SYSTEM_COUNT: {PORTFOLIO_DATA.projects.length} ACTIVE_HARNESSES // 2 CORE_DOMAINS
+
+          <div className="space-y-6">
+            {backendProjects.map(renderProjectCard)}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: AI & Machine Learning */}
+      <section id="aiml-systems" className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
+            <div className="flex items-start space-x-3">
+              <div className="p-2 bg-[#11171B] border border-[#20282D] rounded text-[#7CFF4F] mt-1">
+                <BrainCircuit className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
+                  01.B // AI &amp; MACHINE LEARNING
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
+                  AI &amp; MACHINE LEARNING
+                </h2>
+              </div>
+            </div>
+            <div className="font-mono text-xs text-[#5F696F]">
+              {aimlProjects.length} PROJECTS
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {aimlProjects.map(renderProjectCard)}
           </div>
         </div>
 
-        {/* Domain Filter Buttons */}
-        <div className="flex flex-wrap gap-2.5 font-mono text-xs">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
-              activeCategory === 'all'
-                ? 'bg-[#11171B] border-[#7CFF4F] text-[#7CFF4F] font-bold shadow-sm'
-                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#F1F3F4] hover:border-[#7CFF4F]/40'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>ALL SYSTEMS ({PORTFOLIO_DATA.projects.length})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveCategory('backend')}
-            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
-              activeCategory === 'backend'
-                ? 'bg-[#11171B] border-[#53D8FF] text-[#53D8FF] font-bold shadow-sm'
-                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#53D8FF] hover:border-[#53D8FF]/40'
-            }`}
-          >
-            <Server className="w-3.5 h-3.5" />
-            <span>BACKEND & DISTRIBUTED SYSTEMS ({backendProjects.length})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveCategory('aiml')}
-            className={`px-4 py-2 rounded border transition-all flex items-center space-x-2 ${
-              activeCategory === 'aiml'
-                ? 'bg-[#11171B] border-[#7CFF4F] text-[#7CFF4F] font-bold shadow-sm'
-                : 'bg-[#0D1114] border-[#20282D] text-[#9AA4AA] hover:text-[#7CFF4F] hover:border-[#7CFF4F]/40'
-            }`}
-          >
-            <BrainCircuit className="w-3.5 h-3.5" />
-            <span>AI / ML SYSTEMS ({aimlProjects.length})</span>
-          </button>
-        </div>
-
-        {/* SECTION 1: Backend & Distributed Systems */}
-        {(activeCategory === 'all' || activeCategory === 'backend') && (
-          <div id="backend-systems" className="space-y-6 pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#20282D]/80 pb-3 gap-2">
-              <div className="flex items-center space-x-3">
-                <div className="p-1.5 bg-[#11171B] border border-[#20282D] rounded text-[#53D8FF]">
-                  <Server className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] text-[#53D8FF] tracking-wider uppercase">
-                    DOMAIN_01 // ASYNC WORKERS & DISTRIBUTED INGESTION
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#F1F3F4] tracking-tight">
-                    BACKEND & DISTRIBUTED SYSTEMS
-                  </h3>
-                </div>
-              </div>
-              <div className="font-mono text-xs text-[#5F696F]">
-                {backendProjects.length} PRODUCTION HARNESSES
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              {backendProjects.map(renderProjectCard)}
-            </div>
-          </div>
-        )}
-
-        {/* SECTION 2: AI / ML Systems */}
-        {(activeCategory === 'all' || activeCategory === 'aiml') && (
-          <div id="aiml-systems" className={`space-y-6 ${activeCategory === 'all' ? 'pt-10' : 'pt-2'}`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#20282D]/80 pb-3 gap-2">
-              <div className="flex items-center space-x-3">
-                <div className="p-1.5 bg-[#11171B] border border-[#20282D] rounded text-[#7CFF4F]">
-                  <BrainCircuit className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] text-[#7CFF4F] tracking-wider uppercase">
-                    DOMAIN_02 // LLM INFRASTRUCTURE & HYBRID SEARCH
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#F1F3F4] tracking-tight">
-                    AI & MACHINE LEARNING SYSTEMS
-                  </h3>
-                </div>
-              </div>
-              <div className="font-mono text-xs text-[#5F696F]">
-                {aimlProjects.length} PRODUCTION HARNESSES
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              {aimlProjects.map(renderProjectCard)}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Case Study Modal */}
-      <CaseStudyModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
-    </section>
+        {/* Case Study Modal */}
+        <CaseStudyModal
+          project={activeProject}
+          onClose={() => setActiveProject(null)}
+        />
+      </section>
+    </>
   );
 };
