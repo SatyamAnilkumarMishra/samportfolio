@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 interface NavbarProps {
   activeSection: string;
@@ -9,30 +8,15 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
-  const [time, setTime] = useState<string>('');
   const [scrolled, setScrolled] = useState<boolean>(false);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' UTC');
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
@@ -55,17 +39,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between font-mono text-xs">
           
-          {/* Logo / System ID */}
+          {/* Logo */}
           <div className="flex items-center space-x-3">
             <button 
               onClick={() => onNavigate('hero')} 
               className="flex items-center space-x-2 text-[#F1F3F4] hover:text-[#7CFF4F] transition-colors focus:outline-none group text-left"
             >
-              <span className="inline-block w-2 h-2 bg-[#7CFF4F] rounded-full animate-pulse"></span>
+              <span className="inline-block w-2 h-2 bg-[#7CFF4F] rounded-full"></span>
               <span className="font-bold tracking-wider text-sm">SATYAM.MISHRA</span>
-              <span className="hidden md:inline-block text-[#5F696F] text-[10px] pl-1 border-l border-[#20282D]">
-                SYS_v{PORTFOLIO_DATA.engineer.version}
-              </span>
             </button>
           </div>
 
@@ -92,16 +73,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             })}
           </nav>
 
-          {/* Right Status Indicator & Clock */}
-          <div className="flex items-center space-x-4">
-            <div className="hidden sm:flex items-center space-x-2 text-[#9AA4AA] text-[11px] bg-[#0D1114] px-2.5 py-1 rounded border border-[#20282D]">
-              <span className="text-[#5F696F]">SYS_TIME</span>
-              <span className="text-[#F1F3F4] font-medium">{time || '00:00:00 UTC'}</span>
-            </div>
-
+          {/* Right Status Indicator */}
+          <div className="flex items-center">
             <div className="flex items-center space-x-2 bg-[#7CFF4F]/10 border border-[#7CFF4F]/30 px-3 py-1 rounded-full">
-              <span className="w-1.5 h-1.5 bg-[#7CFF4F] rounded-full animate-ping"></span>
-              <span className="text-[#7CFF4F] font-bold tracking-wide text-[10px]">● AVAILABLE</span>
+              <span className="w-1.5 h-1.5 bg-[#7CFF4F] rounded-full"></span>
+              <span className="text-[#7CFF4F] font-bold tracking-wide text-[10px]">OPEN TO WORK</span>
             </div>
           </div>
 
