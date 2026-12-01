@@ -389,7 +389,7 @@ class TableExtractionStage(DocumentPipelineStage):
   timeline: [
     {
       year: '2025 — PRESENT',
-      role: 'Senior Software & AI Engineer',
+      role: 'Software & AI Engineer',
       area: 'AI Infrastructure & System Design',
       description: 'Architecting framework-independent evaluation harnesses, high-concurrency document processing engines, and production vector retrieval systems.',
       keyDeliverables: [
