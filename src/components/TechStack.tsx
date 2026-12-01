@@ -28,14 +28,11 @@ export const TechStack: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              03 // TECHNICAL DOMAINS & STACK
+              03 // TECH STACK
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
-              ENGINEERING MATRIX
+              SKILLS &amp; TOOLING
             </h2>
-          </div>
-          <div className="font-mono text-xs text-[#5F696F]">
-            NO_SYNTHETIC_PERCENTAGES // PRODUCTION_TESTED_TOOLING
           </div>
         </div>
 
