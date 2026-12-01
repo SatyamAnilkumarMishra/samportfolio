@@ -13,14 +13,11 @@ export const ExperienceTimeline: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              ENGINEERING CHANGELOG // CHRONOLOGY
+              EXPERIENCE
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
-              SYSTEM MILESTONES & EXPERIENCE
+              WORK &amp; TIMELINE
             </h2>
-          </div>
-          <div className="font-mono text-xs text-[#5F696F]">
-            LOG_ENTRIES: {PORTFOLIO_DATA.timeline.length} RECORDED_COMMITS
           </div>
         </div>
 
@@ -61,7 +58,7 @@ export const ExperienceTimeline: React.FC = () => {
                 <div className="space-y-2">
                   <div className="font-mono text-xs text-[#5F696F] flex items-center gap-1.5">
                     <Terminal className="w-3.5 h-3.5 text-[#7CFF4F]" />
-                    <span>KEY_DELIVERABLES:</span>
+                    <span>HIGHLIGHTS</span>
                   </div>
                   <ul className="space-y-1.5 font-mono text-xs text-[#F1F3F4]">
                     {item.keyDeliverables.map((del, i) => (
