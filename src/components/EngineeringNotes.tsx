@@ -16,14 +16,14 @@ export const EngineeringNotes: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              04 // TECHNICAL PUBLICATIONS & ESSAYS
+              04 // WRITING
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
               ENGINEERING NOTES
             </h2>
           </div>
           <div className="font-mono text-xs text-[#5F696F]">
-            ARTICLES: {PORTFOLIO_DATA.articles.length} PUBLISHED_WRITINGS
+            {PORTFOLIO_DATA.articles.length} ARTICLES
           </div>
         </div>
 
