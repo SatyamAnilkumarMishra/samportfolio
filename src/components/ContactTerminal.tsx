@@ -12,29 +12,25 @@ export const ContactTerminal: React.FC = () => {
       output: (
         <div className="space-y-1.5 pt-1 text-[#F1F3F4]">
           <div className="flex items-center space-x-3">
-            <span className="text-[#5F696F] w-20">github</span>
-            <span className="text-[#5F696F]">→</span>
+            <span className="text-[#5F696F] w-20">github:</span>
             <a href={PORTFOLIO_DATA.engineer.socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-[#7CFF4F] hover:underline">
               {PORTFOLIO_DATA.engineer.socialLinks.github}
             </a>
           </div>
           <div className="flex items-center space-x-3">
-            <span className="text-[#5F696F] w-20">linkedin</span>
-            <span className="text-[#5F696F]">→</span>
+            <span className="text-[#5F696F] w-20">linkedin:</span>
             <a href={PORTFOLIO_DATA.engineer.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#53D8FF] hover:underline">
               {PORTFOLIO_DATA.engineer.socialLinks.linkedin}
             </a>
           </div>
           <div className="flex items-center space-x-3">
-            <span className="text-[#5F696F] w-20">email</span>
-            <span className="text-[#5F696F]">→</span>
+            <span className="text-[#5F696F] w-20">email:</span>
             <a href={`mailto:${PORTFOLIO_DATA.engineer.socialLinks.email}`} className="text-[#7CFF4F] hover:underline">
               {PORTFOLIO_DATA.engineer.socialLinks.email}
             </a>
           </div>
           <div className="flex items-center space-x-3">
-            <span className="text-[#5F696F] w-20">resume</span>
-            <span className="text-[#5F696F]">→</span>
+            <span className="text-[#5F696F] w-20">resume:</span>
             <a href={PORTFOLIO_DATA.engineer.socialLinks.resume} target="_blank" rel="noopener noreferrer" className="text-[#FFB84D] hover:underline">
               DOWNLOAD_RESUME.PDF
             </a>
@@ -88,9 +84,9 @@ export const ContactTerminal: React.FC = () => {
       case 'contact':
         output = (
           <div className="space-y-1.5 pt-1 text-[#F1F3F4]">
-            <div>github → {PORTFOLIO_DATA.engineer.socialLinks.github}</div>
-            <div>linkedin → {PORTFOLIO_DATA.engineer.socialLinks.linkedin}</div>
-            <div>email → {PORTFOLIO_DATA.engineer.socialLinks.email}</div>
+            <div>github: {PORTFOLIO_DATA.engineer.socialLinks.github}</div>
+            <div>linkedin: {PORTFOLIO_DATA.engineer.socialLinks.linkedin}</div>
+            <div>email: {PORTFOLIO_DATA.engineer.socialLinks.email}</div>
           </div>
         );
         break;
@@ -134,14 +130,11 @@ export const ContactTerminal: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#20282D] pb-4 gap-4">
           <div>
             <div className="font-mono text-xs text-[#7CFF4F] tracking-widest uppercase mb-1">
-              06 // CONTACT INTERFACE
+              06 // CONTACT
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
-              INITIATE CONTACT
+              GET IN TOUCH
             </h2>
-          </div>
-          <div className="font-mono text-xs text-[#5F696F]">
-            ENCRYPTED_ENDPOINT // OPEN_TO_PROJECTS
           </div>
         </div>
 
@@ -222,7 +215,7 @@ export const ContactTerminal: React.FC = () => {
             <div className="bg-[#11171B] border-b border-[#20282D] px-4 py-2.5 flex items-center justify-between font-mono text-xs">
               <div className="flex items-center space-x-2">
                 <Terminal className="w-4 h-4 text-[#7CFF4F]" />
-                <span className="text-[#F1F3F4] font-bold">CONTACT_CLI // SHELL</span>
+                <span className="text-[#F1F3F4] font-bold">TERMINAL</span>
               </div>
               <div className="text-[10px] text-[#5F696F]">
                 TYPE &apos;help&apos; FOR COMMANDS
@@ -232,8 +225,7 @@ export const ContactTerminal: React.FC = () => {
             {/* Terminal Output Scroll Area */}
             <div ref={terminalBodyRef} className="p-4 font-mono text-xs flex-1 overflow-y-auto space-y-3">
               <div className="text-[#5F696F] text-[11px] border-b border-[#20282D]/50 pb-2">
-                Satyam Mishra OS Terminal [Version 2.4.0]<br />
-                Type a command or use interactive links.
+                Type a command or use the links on the left.
               </div>
 
               {history.map((item, idx) => (
