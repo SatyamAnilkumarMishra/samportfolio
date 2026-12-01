@@ -21,10 +21,7 @@ export const GitHubMetrics: React.FC = () => {
       <div className="flex items-center justify-between border-b border-[#20282D] pb-3">
         <div className="flex items-center space-x-2">
           <Code2 className="w-4 h-4 text-[#7CFF4F]" />
-          <span className="text-[#F1F3F4] font-bold">ENGINEERING ACTIVITY & METRICS</span>
-        </div>
-        <div className="text-[10px] text-[#5F696F]">
-          STATUS: VERIFIED_BUILD_CADENCE
+          <span className="text-[#F1F3F4] font-bold">GITHUB &amp; ENGINEERING ACTIVITY</span>
         </div>
       </div>
 
@@ -34,7 +31,6 @@ export const GitHubMetrics: React.FC = () => {
           <div key={st.label} className="bg-[#080A0C] border border-[#20282D] p-4 rounded space-y-1.5">
             <div className="flex items-center justify-between">
               {st.icon}
-              <span className="text-[10px] text-[#5F696F]">REALTIME</span>
             </div>
             <div className="text-2xl font-extrabold text-[#F1F3F4] tracking-tight font-sans">
               {st.value}
