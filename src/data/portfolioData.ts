@@ -527,52 +527,27 @@ export const PORTFOLIO_DATA = {
 
   timeline: [
     {
-      year: '2025 — PRESENT',
-      role: 'Software & AI Engineer',
-      area: 'AI Infrastructure & System Design',
-      description: 'Architecting framework-independent evaluation harnesses, high-concurrency document processing engines, and production vector retrieval systems.',
+      year: 'Aug 2026 - Dec 2026',
+      role: 'Software Engineer Intern (Python Backend)',
+      area: 'Pureframe Labs Pvt. Ltd. · Parbhani, India (Remote)',
+      description: 'I built the backend for a system that turns PDF land records into structured data, checks them against rules and produces ready-to-share reports.',
       keyDeliverables: [
-        'Designed zero-dependency LLM evaluation harness with custom async pipeline execution',
-        'Implemented hybrid RAG search engine with Reciprocal Rank Fusion and re-ranking',
-        'Optimized system latency profiles and API token consumption across enterprise deployments'
+        'Built a FastAPI backend that extracts data from PDF land records, runs rule-based checks and generates PDF reports.',
+        'Solved a hard parsing problem: many documents used non-standard font encoding, so plain text extraction failed. I parsed them into clean, structured JSON using PyMuPDF and fontTools.',
+        'Wrote 53 pytest tests covering the rule engine and report generation, so the checks and reports stay reliable as the rules change.'
       ],
-      techUsed: ['Python', 'FastAPI', 'Vector DB', 'AsyncIO', 'Docker', 'PyTest']
+      techUsed: ['Python', 'FastAPI', 'PyMuPDF', 'fontTools', 'pytest']
     },
     {
-      year: '2024',
-      role: 'Backend Systems Engineer',
-      area: 'Microservices & Distributed Systems',
-      description: 'Engineered high-throughput REST APIs, asynchronous task workers, and relational database schemas for enterprise applications.',
+      year: 'Feb 2026 - Mar 2026',
+      role: 'Software Development Intern',
+      area: 'ApexaiQ Technologies Pvt. Ltd. · Delhi, India',
+      description: 'I built backend API integrations and worked with the team\'s CI/CD and container workflows.',
       keyDeliverables: [
-        'Built scalable FastAPI microservices handling 50M+ monthly requests',
-        'Designed Redis-backed distributed task queue resulting in 42% latency reduction',
-        'Established automated CI/CD regression testing suites and telemetry dashboards'
+        'Built FastAPI endpoints that integrate with third-party APIs, using async programming in Python and JavaScript.',
+        'Gained hands-on exposure to CI/CD pipelines and Docker-based workflows.'
       ],
-      techUsed: ['Python', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'Git']
-    },
-    {
-      year: '2023',
-      role: 'Software Developer & AI Researcher',
-      area: 'Applied Machine Learning & Backend',
-      description: 'Researched retrieval algorithms, semantic search optimization, and automated data ingestion pipelines.',
-      keyDeliverables: [
-        'Developed end-to-end NLP data processing pipeline for multi-format document sets',
-        'Created custom BM25 + vector hybrid scoring algorithms for enterprise search',
-        'Authored technical documentation and engineering specifications for system components'
-      ],
-      techUsed: ['Python', 'Java', 'SQL', 'Scikit-Learn', 'REST APIs']
-    },
-    {
-      year: '2022',
-      role: 'Systems Software Engineer',
-      area: 'Algorithms & Core Software',
-      description: 'Focused on low-level system design, multi-threaded algorithm efficiency, and object-oriented software engineering.',
-      keyDeliverables: [
-        'Built multi-threaded utility libraries in C++ and Java with optimized memory usage',
-        'Designed relational database schemas with complex indexing and query tuning',
-        'Collaborated on open-source developer tooling and utility libraries'
-      ],
-      techUsed: ['C++', 'Java', 'SQL', 'Data Structures', 'Git']
+      techUsed: ['Python', 'JavaScript', 'FastAPI', 'Docker', 'CI/CD']
     }
   ] as TimelineItem[],
 
