@@ -91,41 +91,41 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <blockquote className="text-xl sm:text-2xl font-semibold text-[#F1F3F4] font-sans leading-snug">
-                &ldquo;I build software systems around AI and backend infrastructure, with a focus on understanding how systems work under the hood.&rdquo;
+                &ldquo;I build fault-tolerant backends and practical AI systems end to end&mdash;from atomic concurrency control and distributed storage to evaluated LLM workflows.&rdquo;
               </blockquote>
 
               <p className="text-sm text-[#9AA4AA] font-sans leading-relaxed">
-                Rather than treating modern machine learning models and backend services as opaque black boxes, I focus on the underlying mechanics: memory bounds, vector retrieval precision, asynchronous execution loops, and deterministic evaluation metrics.
+                Across projects like Stampede, Resilient File Storage, ClaimSense, and a zero-SDK MCP server, I focus on correctness under load, strict data validation, and automated testing rather than black-box abstractions.
               </p>
             </div>
 
             {/* Core Engineering Principles */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-[#0D1114] border border-[#20282D] p-5 rounded-lg space-y-2">
-                <div className="font-mono text-xs text-[#7CFF4F] font-bold">01 / FIRST-PRINCIPLES THINKING</div>
+                <div className="font-mono text-xs text-[#7CFF4F] font-bold">01 / CORRECTNESS &amp; CONCURRENCY</div>
                 <p className="text-xs text-[#9AA4AA] leading-relaxed">
-                  Understand raw memory, network, and token constraints before picking frameworks or abstractions.
+                  Enforce invariants at the right boundary&mdash;using atomic Redis Lua holds, transactional outboxes, and DynamoDB state machines so systems never oversell or corrupt state.
                 </p>
               </div>
 
               <div className="bg-[#0D1114] border border-[#20282D] p-5 rounded-lg space-y-2">
-                <div className="font-mono text-xs text-[#53D8FF] font-bold">02 / RIGOROUS EVALUATION</div>
+                <div className="font-mono text-xs text-[#53D8FF] font-bold">02 / MEASURABLE AI &amp; GUARDRAILS</div>
                 <p className="text-xs text-[#9AA4AA] leading-relaxed">
-                  If you cannot measure quality and regression programmatically, you cannot deploy AI systems safely to production.
+                  Pair LLM and ML systems with quantitative checks&mdash;async evaluation harnesses, leakage-free rolling backtests, closed-set schemas, and citation verification.
                 </p>
               </div>
 
               <div className="bg-[#0D1114] border border-[#20282D] p-5 rounded-lg space-y-2">
-                <div className="font-mono text-xs text-[#FFB84D] font-bold">03 / MINIMALIST ARCHITECTURE</div>
+                <div className="font-mono text-xs text-[#FFB84D] font-bold">03 / CLEAN PROTOCOLS &amp; PARSING</div>
                 <p className="text-xs text-[#9AA4AA] leading-relaxed">
-                  Remove unnecessary dependencies. Clean, decoupled Python and C++ code is far easier to debug and scale.
+                  Work close to the underlying mechanics&mdash;from JSON-RPC 2.0 over stdio and S3 presigned multipart uploads to font-level PDF extraction with PyMuPDF and fontTools.
                 </p>
               </div>
 
               <div className="bg-[#0D1114] border border-[#20282D] p-5 rounded-lg space-y-2">
-                <div className="font-mono text-xs text-[#7CFF4F] font-bold">04 / DETERMINISTIC CONTRACTS</div>
+                <div className="font-mono text-xs text-[#7CFF4F] font-bold">04 / TESTED &amp; VERIFIED</div>
                 <p className="text-xs text-[#9AA4AA] leading-relaxed">
-                  Guard non-deterministic model outputs with strict schema assertions and deterministic fallback pipelines.
+                  Back every system with real integration tests, pytest suites, and k6 benchmarks so APIs, data pipelines, and fine-tuned models hold up reliably in production.
                 </p>
               </div>
             </div>
