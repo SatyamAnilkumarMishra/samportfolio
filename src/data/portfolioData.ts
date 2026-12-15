@@ -71,7 +71,7 @@ export const PORTFOLIO_DATA = {
     socialLinks: {
       github: 'https://github.com/SatyamAnilkumarMishra',
       linkedin: 'https://linkedin.com/in/satyam-mishra-56b636287',
-      email: 'satyamsam2612@gmail.com',
+      email: 'mishrasatyam2612@gmail.com',
       resume: '/resume.pdf'
     }
   },
