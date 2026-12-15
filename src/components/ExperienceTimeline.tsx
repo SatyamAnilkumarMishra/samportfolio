@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
-import { PORTFOLIO_DATA } from '@/data/portfolioData';
-import { GitCommit, Terminal, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { PORTFOLIO_DATA, TimelineItem } from '@/data/portfolioData';
+import { GitCommit, Terminal, CheckCircle2, Award, X, ExternalLink } from 'lucide-react';
 
 export const ExperienceTimeline: React.FC = () => {
+  const [activeCertificate, setActiveCertificate] = useState<TimelineItem | null>(null);
+
   return (
     <section className="py-20 border-b border-[#20282D]/80 bg-[#080A0C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -70,13 +72,25 @@ export const ExperienceTimeline: React.FC = () => {
                   </ul>
                 </div>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 pt-2 font-mono text-xs">
-                  {item.techUsed.map((t) => (
-                    <span key={t} className="bg-[#080A0C] border border-[#20282D] text-[#9AA4AA] px-2.5 py-0.5 rounded text-[11px]">
-                      {t}
-                    </span>
-                  ))}
+                {/* Tech Stack & Certificate */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                  <div className="flex flex-wrap gap-2 font-mono text-xs">
+                    {item.techUsed.map((t) => (
+                      <span key={t} className="bg-[#080A0C] border border-[#20282D] text-[#9AA4AA] px-2.5 py-0.5 rounded text-[11px]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  {item.certificateUrl && (
+                    <button
+                      onClick={() => setActiveCertificate(item)}
+                      className="inline-flex items-center justify-center space-x-2 font-mono text-xs font-bold bg-[#11171B] hover:bg-[#7CFF4F] text-[#7CFF4F] hover:text-[#080A0C] border border-[#7CFF4F]/40 hover:border-[#7CFF4F] px-3.5 py-2 rounded transition-all shrink-0 w-full sm:w-auto"
+                    >
+                      <Award className="w-3.5 h-3.5" />
+                      <span>VIEW CERTIFICATE</span>
+                    </button>
+                  )}
                 </div>
 
               </div>
@@ -86,6 +100,52 @@ export const ExperienceTimeline: React.FC = () => {
         </div>
 
       </div>
+
+      {/* Certificate Preview Modal */}
+      {activeCertificate?.certificateUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-[#080A0C]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={() => setActiveCertificate(null)}
+        >
+          <div
+            className="bg-[#0D1114] border border-[#20282D] w-full max-w-3xl max-h-[90vh] rounded-lg shadow-2xl overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#11171B] border-b border-[#20282D] px-4 sm:px-6 py-3.5 flex items-center justify-between font-mono text-xs shrink-0 gap-3">
+              <div className="min-w-0">
+                <div className="text-[#7CFF4F] font-bold truncate">{activeCertificate.role}</div>
+                <div className="text-[11px] text-[#9AA4AA] truncate">{activeCertificate.area}</div>
+              </div>
+              <div className="flex items-center space-x-2 shrink-0">
+                <a
+                  href={activeCertificate.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#53D8FF] hover:text-[#F1F3F4] p-1.5 rounded hover:bg-[#20282D] transition-colors"
+                  aria-label="Open certificate in new tab"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => setActiveCertificate(null)}
+                  className="text-[#9AA4AA] hover:text-[#7CFF4F] p-1.5 rounded hover:bg-[#20282D] transition-colors"
+                  aria-label="Close certificate"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-3 sm:p-6 overflow-y-auto bg-[#080A0C] flex items-center justify-center">
+              <img
+                src={activeCertificate.certificateUrl}
+                alt={`${activeCertificate.role} Certificate`}
+                className="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded border border-[#20282D]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
