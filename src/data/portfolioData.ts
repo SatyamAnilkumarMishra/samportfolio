@@ -77,277 +77,416 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: 'distributed-task-mesh',
+      id: 'career-advisor-backend',
       number: '01',
-      title: 'Distributed Event Mesh & Task Orchestrator',
-      tagline: 'High-throughput idempotent job scheduler with lease locks & backpressure flow control',
+      title: 'Career Advisor: RAG Career Platform',
+      tagline: 'FastAPI RAG backend with Firebase auth, per-user Firestore isolation & MCP server',
       category: 'backend',
-      description: 'A distributed, fault-tolerant job dispatching engine engineered with asynchronous worker pools, dynamic backpressure regulation, Redis-backed state replication, and dead-letter retry recovery.',
-      technologies: ['Python', 'Distributed Systems', 'Redis', 'RabbitMQ', 'AsyncIO', 'Docker', 'Prometheus'],
-      githubUrl: 'https://github.com/satyam-mishra/distributed-task-mesh',
-      liveUrl: 'https://mesh-demo.satyam.dev',
+      description: 'Built a RAG career assistant with resume parsing, skill-gap scoring, roadmaps and job search, secured with Firebase auth and per-user Firestore data. Exposed the tools through an MCP server and added a Groq/Gemini provider layer with retries and 115 pytest tests.',
+      technologies: ['Python', 'FastAPI', 'ChromaDB', 'LangChain', 'React', 'TypeScript', 'Firebase', 'MCP'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/career-advisor',
       caseStudy: {
-        problem: 'Traditional task schedulers suffer from head-of-line blocking under burst traffic, worker preemptions causing duplicate execution, and lack of fine-grained backpressure signaling to upstream ingestion gateways.',
+        problem: 'Career assistants often lack strict per-user data isolation, reliable multi-provider LLM fallbacks, and standardized tool interfaces for external agent clients.',
         requirements: [
-          'Sub-5ms queue insertion and dispatch latency at 20,000+ jobs/sec',
-          'Strict exactly-once processing semantics through distributed idempotency locks',
-          'Dynamic token-bucket backpressure signaling to throttle ingestion upstream during worker saturation',
-          'Distributed state recovery with automatic failover in <1.5s'
+          'Firebase authentication with strict per-user Firestore data isolation',
+          'Groq and Gemini LLM provider layer with automatic retry and fallback handling',
+          'MCP server exposing resume parsing, skill-gap scoring, and job search tools',
+          'Comprehensive automated test coverage across API routes and services'
         ],
-        architectureOverview: 'Ingestion API Gateway → Distributed Token-Bucket Throttler → Redis Cluster & RabbitMQ Partitioned Exchanges → Asynchronous Worker Pool (with heartbeat pinging) → PostgreSQL State Machine & DLQ → Prometheus / Grafana Observability Exporter.',
+        architectureOverview: 'React/TypeScript Client -> FastAPI Gateway (Firebase Auth) -> Per-User Firestore + ChromaDB Vector Store -> Groq/Gemini Provider Layer -> MCP Tool Server.',
         engineeringDecisions: [
           {
-            title: 'Redis Redlock with Two-Phase Commit',
-            decision: 'Implemented distributed lease-based execution locks with millisecond TTL heartbeats.',
-            impact: 'Eliminated duplicate job executions across worker crashes without incurring heavy consensus overhead.'
+            title: 'Per-User Firestore & Vector Isolation',
+            decision: 'Scoped all Firestore documents and ChromaDB queries by authenticated Firebase UID.',
+            impact: 'Prevented cross-user data leakage across resume uploads and career roadmaps.'
           },
           {
-            title: 'Dynamic Backpressure via TCP Flow Windows',
-            decision: 'Exposed worker saturation metrics directly to upstream reverse-proxies to shed load at ingress.',
-            impact: 'Prevented queue thrashing and maintained P99 API response times under 15ms during 5x traffic spikes.'
+            title: 'Multi-Provider LLM Layer with Retries',
+            decision: 'Abstracted Groq and Gemini behind a unified provider interface with retry policies.',
+            impact: 'Improved resilience against transient provider rate limits and timeouts.'
           }
         ],
-        implementationDetails: 'Engineered with asynchronous Python and Redis primitives. Utilizes lightweight coroutine workers that maintain non-blocking socket loops, achieving zero worker starvation.',
-        codeSnippet: {
-          language: 'python',
-          filename: 'task_dispatcher.py',
-          code: `class DistributedDispatcher:
-    def __init__(self, redis_pool: ConnectionPool, worker_concurrency: int = 50):
-        self.redis = Redis(connection_pool=redis_pool)
-        self.semaphore = asyncio.Semaphore(worker_concurrency)
-
-    async def dispatch_job(self, task: TaskPayload) -> JobResult:
-        # Acquire distributed lease lock with idempotency token
-        lock_key = f"lock:task:{task.id}"
-        acquired = await self.redis.set(lock_key, "active", nx=True, px=task.timeout_ms)
-        if not acquired:
-            return JobResult(task_id=task.id, status="DUPLICATE_IGNORED")
-
-        async with self.semaphore:
-            try:
-                result = await execute_worker_task(task)
-                await self.redis.set(f"status:{task.id}", "COMPLETED", px=86400000)
-                return result
-            except Exception as exc:
-                await handle_dead_letter_retry(task, exc)
-                raise`
-        },
+        implementationDetails: 'Built with FastAPI, Firebase Auth/Firestore, ChromaDB, and LangChain, exposing core tools through an MCP server and verified with 115 pytest tests.',
         challenges: [
-          'Clock drift across distributed node instances required monotonic millisecond clock tracking for lease expirations.',
-          'Preventing cascade retries during partial database degradation required adaptive jittered exponential backoff.'
+          'Coordinating consistent state between Firestore user profiles and ChromaDB document embeddings.',
+          'Ensuring deterministic tool schemas across both REST endpoints and MCP tool calls.'
         ],
         results: [
-          { metric: 'Throughput', value: '24,500 jobs/s', context: 'Sustained across 12 distributed worker nodes' },
-          { metric: 'Duplicate Execution Rate', value: '0.00%', context: 'Guaranteed via distributed lease locks' },
-          { metric: 'Failover Recovery Time', value: '<1.2s', context: 'Automatic lease reclamation on heartbeat failure' }
+          { metric: 'Test Suite', value: '115 pytest', context: 'Automated unit and integration coverage' },
+          { metric: 'Auth & Isolation', value: 'Per-User', context: 'Firebase Auth + Firestore scoping' },
+          { metric: 'LLM Providers', value: 'Groq + Gemini', context: 'Unified layer with retry handling' }
         ],
         lessonsLearned: [
-          'Backpressure must be communicated upstream as early as possible in the request path.',
-          'Distributed locks are only as dependable as their heartbeat renewal mechanism.'
+          'Isolating tenant data at both the relational/document and vector layers is essential from day one.',
+          'Exposing backend capabilities via MCP makes existing FastAPI services immediately agent-ready.'
         ]
       }
     },
     {
-      id: 'doc-intel-pipeline',
+      id: 'stampede',
       number: '02',
-      title: 'Document Intelligence Pipeline',
-      tagline: 'Automated multi-modal ingestion, layout parsing & vector indexing pipeline',
+      title: 'Stampede: High-Concurrency Ticketing Engine',
+      tagline: 'Zero-oversell flash-sale ticketing backend with Redis Lua & transactional outbox',
       category: 'backend',
-      description: 'An end-to-end distributed document processing pipeline engineered for high-volume PDF/OCR ingestion, layout hierarchy parsing, chunking, embedding generation, and intelligent querying.',
-      technologies: ['Python', 'Distributed Systems', 'RabbitMQ', 'Redis', 'Docker', 'PostgreSQL'],
-      githubUrl: 'https://github.com/satyam-mishra/doc-intel-pipeline',
+      description: 'Built a flash-sale ticketing backend that never oversells, using atomic Redis Lua holds, a waiting room and a transactional-outbox saga with idempotent consumers. Verified inventory invariants with 56 tests plus real Redis/Postgres integration tests.',
+      technologies: ['Python', 'FastAPI', 'Redis (Lua)', 'PostgreSQL', 'Kafka', 'Docker', 'k6'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/stampede',
       caseStudy: {
-        problem: 'Complex enterprise documents containing multi-column tables, technical schematics, and embedded code blocks lose structure when parsed by traditional text extraction tools.',
+        problem: 'Flash-sale ticketing systems face extreme concurrency spikes where naive read-then-write inventory checks cause race conditions, double bookings, and overselling.',
         requirements: [
-          'Layout-aware document structure extraction maintaining table grid hierarchies',
-          'Distributed task worker pipeline capable of scaling horizontally across CPU nodes',
-          'Automated dead-letter queue (DLQ) retry mechanisms for malformed PDF payloads',
-          'Comprehensive observability with OpenTelemetry tracing and Prometheus metrics'
+          'Atomic seat/ticket holds that strictly enforce inventory invariants under burst load',
+          'Waiting room flow to smooth traffic spikes before checkout',
+          'Transactional-outbox saga with Kafka and idempotent consumers for reliable order completion',
+          'Integration verification against real Redis and PostgreSQL instances plus k6 load testing'
         ],
-        architectureOverview: 'PDF Ingestion API → RabbitMQ Work Queue → Worker Nodes (PdfPlumber + LayoutParser) → Table Markdown Transformer → Chunk Embedder → PostgreSQL Vector Store + S3 Storage.',
+        architectureOverview: 'Client -> Waiting Room -> FastAPI -> Atomic Redis Lua Hold -> PostgreSQL + Transactional Outbox -> Kafka -> Idempotent Saga Consumers.',
         engineeringDecisions: [
           {
-            title: 'Table Extraction via Markdown Matrix',
-            decision: 'Converted visual table cells directly into clean GFM markdown matrices before embedding.',
-            impact: 'Allowed LLM query engines to reason over exact row/column coordinates without tabular hallucination.'
+            title: 'Atomic Redis Lua Inventory Holds',
+            decision: 'Executed inventory check-and-decrement inside single-threaded Redis Lua scripts.',
+            impact: 'Eliminated race conditions and guaranteed zero overselling under concurrent requests.'
           },
           {
-            title: 'Idempotent Pipeline State Machine',
-            decision: 'Persisted job processing status at every pipeline node transition.',
-            impact: 'Guaranteed 100% data recovery without duplicate chunk generation after worker node crash failures.'
+            title: 'Transactional Outbox + Idempotent Consumers',
+            decision: 'Persisted domain events in PostgreSQL alongside state changes and deduplicated Kafka consumers.',
+            impact: 'Ensured eventual consistency between payment/order state and ticket inventory.'
           }
         ],
-        implementationDetails: 'Engineered with Python, Docker, and Redis. Features custom asynchronous worker routines that monitor CPU saturation and dynamically adjust batch sizes.',
-        codeSnippet: {
-          language: 'python',
-          filename: 'pipeline_stage.py',
-          code: `class DocumentPipelineStage(ABC):
-    @abstractmethod
-    async def process(self, payload: PipelinePayload) -> PipelinePayload:
-        pass
-
-class TableExtractionStage(DocumentPipelineStage):
-    async def process(self, payload: PipelinePayload) -> PipelinePayload:
-        tables = await parse_tables_async(payload.pdf_bytes)
-        markdown_tables = [table_to_gfm(t) for t in tables]
-        payload.metadata["parsed_tables"] = markdown_tables
-        payload.content += "\\n\\n" + "\\n\\n".join(markdown_tables)
-        return payload`
-        },
+        implementationDetails: 'Engineered with FastAPI, Redis Lua scripts, PostgreSQL, Kafka, and Docker, load-tested with k6 and validated with 56 tests including real Redis/Postgres integration tests.',
         challenges: [
-          'Memory leaks in underlying C-bindings of PDF rendering libraries required process isolation techniques.',
-          'Handling arbitrary multi-page layout shifts across heterogeneous document types.'
+          'Handling expired holds cleanly without leaking reserved inventory.',
+          'Maintaining strict idempotency across Kafka consumer retries.'
         ],
         results: [
-          { metric: 'Parsing Accuracy', value: '97.8%', context: 'Table structure preservation rate' },
-          { metric: 'Throughput', value: '1,400 pgs/min', context: 'Across 4 scaled worker instances' },
-          { metric: 'Pipeline Fault Tolerance', value: '100%', context: 'Zero data loss during worker preemption' }
+          { metric: 'Oversell Rate', value: '0', context: 'Enforced via atomic Redis Lua scripts' },
+          { metric: 'Test Suite', value: '56 tests', context: 'Plus real Redis/Postgres integration tests' },
+          { metric: 'Consistency', value: 'Outbox Saga', context: 'Idempotent Kafka event consumers' }
         ],
         lessonsLearned: [
-          'Layout structure is as critical as text content for downstream language model comprehension.',
-          'Decoupling ingestion queues from heavy processing stages is vital for stable system behavior.'
+          'Moving inventory contention to atomic Redis Lua operations keeps PostgreSQL free for durable state.',
+          'Testing against real Redis and Postgres containers catches concurrency bugs mocks miss.'
         ]
       }
     },
     {
-      id: 'llm-eval-harness',
+      id: 'resilient-file-storage',
+      number: '03',
+      title: 'Resilient File Storage',
+      tagline: 'Stateless resumable multipart upload service with S3 presigned chunks & DynamoDB state',
+      category: 'backend',
+      description: 'Built a resumable multipart upload service with direct-to-S3 presigned chunks and a DynamoDB state machine for idempotent, out-of-order, resumable uploads. Ran 3 stateless instances behind Nginx with verified cross-instance recovery, SHA-256 dedup and atomic quotas.',
+      technologies: ['Node.js', 'TypeScript', 'S3', 'DynamoDB', 'Nginx', 'Docker'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/resilient-file-storage',
+      caseStudy: {
+        problem: 'Proxying large file uploads through application servers wastes bandwidth and breaks resumability when an instance restarts or chunks arrive out of order.',
+        requirements: [
+          'Direct-to-S3 presigned multipart chunk uploads bypassing the app server data plane',
+          'DynamoDB state machine supporting idempotent, out-of-order, and resumable chunk tracking',
+          'Horizontal scaling across stateless API instances behind Nginx with cross-instance recovery',
+          'SHA-256 content deduplication and atomic per-user storage quotas'
+        ],
+        architectureOverview: 'Client -> Nginx Load Balancer -> 3 Stateless Node.js/TypeScript Instances -> DynamoDB State Machine & Quotas -> Direct-to-S3 Presigned Multipart Chunks.',
+        engineeringDecisions: [
+          {
+            title: 'Direct-to-S3 Presigned Chunks',
+            decision: 'Offloaded binary chunk transfers directly from clients to S3 using short-lived presigned URLs.',
+            impact: 'Removed binary payload bottleneck from Node.js instances while keeping control-plane validation.'
+          },
+          {
+            title: 'DynamoDB State Machine & Atomic Quotas',
+            decision: 'Stored upload session state and part ETags in DynamoDB with conditional writes.',
+            impact: 'Enabled any of the 3 stateless instances behind Nginx to resume or complete any upload.'
+          }
+        ],
+        implementationDetails: 'Built in TypeScript on Node.js with S3, DynamoDB, Nginx, and Docker. Verified cross-instance recovery across 3 stateless replicas with SHA-256 deduplication.',
+        challenges: [
+          'Preventing race conditions when concurrent chunk completion requests update quota counters.',
+          'Handling out-of-order part arrivals cleanly before S3 CompleteMultipartUpload.'
+        ],
+        results: [
+          { metric: 'Stateless Replicas', value: '3 instances', context: 'Behind Nginx with cross-instance recovery' },
+          { metric: 'Deduplication', value: 'SHA-256', context: 'Content-addressed storage checks' },
+          { metric: 'Upload Semantics', value: 'Idempotent', context: 'Out-of-order & resumable via DynamoDB' }
+        ],
+        lessonsLearned: [
+          'Separating the control plane from the S3 data plane dramatically simplifies horizontal scaling.',
+          'Conditional DynamoDB updates are clean primitives for distributed state machines and quotas.'
+        ]
+      }
+    },
+    {
+      id: 'lustre-cli',
+      number: '04',
+      title: 'lustre-cli: iSCSI and Lustre Automation',
+      tagline: 'Python CLI for iSCSI/Lustre deployment, fio benchmarking & fault simulation',
+      category: 'backend',
+      description: 'Built a Python CLI automating iSCSI target/initiator setup, Lustre deploy, integrity validation, fio benchmarking and fault simulation. Added SSH orchestration, unit tests and CI; validated in a lab on Ubuntu 22.04 LTS across 10 test cases.',
+      technologies: ['Python', 'Linux', 'iSCSI', 'Lustre', 'fio', 'paramiko', 'Vagrant'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/lustre-cli',
+      caseStudy: {
+        problem: 'Provisioning and benchmarking multi-node iSCSI and Lustre storage clusters manually across Linux hosts is error-prone and difficult to reproduce.',
+        requirements: [
+          'Automated iSCSI target and initiator configuration over SSH',
+          'End-to-end Lustre filesystem deployment and data integrity validation',
+          'Automated fio storage benchmarking and fault injection simulation',
+          'Unit tests and CI pipeline validated against Ubuntu 22.04 LTS lab environments'
+        ],
+        architectureOverview: 'Python CLI -> Paramiko SSH Orchestrator -> Vagrant / Ubuntu 22.04 LTS Nodes -> iSCSI Target/Initiator -> Lustre Cluster -> fio Benchmarks & Fault Simulation.',
+        engineeringDecisions: [
+          {
+            title: 'Paramiko SSH Orchestration',
+            decision: 'Built a structured SSH command runner in Python with explicit exit-code and output handling.',
+            impact: 'Allowed deterministic multi-node setup, benchmarking, and fault injection from one CLI.'
+          },
+          {
+            title: 'Vagrant Lab Reproducibility',
+            decision: 'Standardized test clusters on Ubuntu 22.04 LTS using Vagrant for repeatable validation.',
+            impact: 'Enabled full end-to-end validation across 10 lab test cases alongside unit tests in CI.'
+          }
+        ],
+        implementationDetails: 'Implemented in Python using paramiko, Linux iSCSI tools, Lustre utilities, fio, and Vagrant.',
+        challenges: [
+          'Handling partial failure states during remote iSCSI session teardown and fault simulation.',
+          'Parsing structured fio benchmark metrics reliably across cluster runs.'
+        ],
+        results: [
+          { metric: 'Lab Validation', value: '10 test cases', context: 'Verified on Ubuntu 22.04 LTS' },
+          { metric: 'Automation', value: 'End-to-End', context: 'iSCSI setup, Lustre deploy & fio' },
+          { metric: 'CI & Testing', value: 'Unit + CI', context: 'Automated checks on every change' }
+        ],
+        lessonsLearned: [
+          'Infrastructure CLIs need idempotent remote commands and clear failure diagnostics.',
+          'Automated fault simulation uncovers recovery assumptions that normal deploys never trigger.'
+        ]
+      }
+    },
+    {
+      id: 'llm-eval-mcp',
       number: '01',
-      title: 'LLM Evaluation Harness',
-      tagline: 'Framework-independent quality & regression testing engine',
+      title: 'LLM Eval Harness and MCP Server',
+      tagline: 'Async LLM evaluation harness with 4 scorers & from-scratch JSON-RPC 2.0 MCP server',
       category: 'aiml',
-      description: 'A lightweight, zero-dependency framework-independent evaluation system built to measure LLM output quality, hallucination rate, prompt regression, and latency profiles across model updates.',
-      technologies: ['Python', 'LLM', 'Evaluation', 'CLI', 'PyTest', 'AsyncIO'],
-      githubUrl: 'https://github.com/satyam-mishra/llm-eval-harness',
-      liveUrl: 'https://eval-harness-demo.satyam.dev',
+      description: 'Built an async LLM evaluation harness with four scorers (exact, keyword, rubric, LLM-as-judge), concurrency control, rate-limit-aware retries, and crash-safe JSONL results. Implemented an MCP server from scratch (JSON-RPC 2.0 over stdio, no SDK) with a subprocess regression suite.',
+      technologies: ['Python', 'asyncio', 'JSON-RPC 2.0', 'MCP', 'Pydantic', 'Gemini'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/mcp',
       caseStudy: {
-        problem: 'Commercial LLM frameworks introduce heavy dependency trees and black-box abstractions, making it difficult to detect subtle prompt regressions, semantic drift, and latency anomalies deterministically across model version upgrades.',
+        problem: 'Evaluating LLM outputs reliably requires combining deterministic checks with judge scoring under API rate limits, while standard MCP SDKs hide the underlying JSON-RPC 2.0 protocol.',
         requirements: [
-          'Zero-framework dependency core execution loop with modular metric plugins',
-          'Support for programmatic semantic similarity, G-Eval rubric evaluation, and factual grounding checks',
-          'Concurrent asynchronous API evaluation capable of processing >500 test cases/minute',
-          'Automated CI/CD integration outputting JUnit XML and structured JSON artifacts'
+          'Four evaluation scorers: exact match, keyword, rubric, and LLM-as-judge',
+          'Asyncio concurrency control with rate-limit-aware retries and crash-safe JSONL persistence',
+          'From-scratch MCP server implementing JSON-RPC 2.0 over stdio without an SDK',
+          'Subprocess regression test suite validating end-to-end protocol behavior'
         ],
-        architectureOverview: 'Client Benchmark Suite → Async Task Dispatcher → Dynamic Model Adapter (OpenAI / Anthropic / Local Ollama) → Evaluation Pipeline (Exact Match + Embeddings + LLM-as-Judge) → Aggregator & Regression Visualizer.',
+        architectureOverview: 'Eval Dataset -> Asyncio Runner (Semaphore + Rate-Limit Retries) -> 4 Scorers (Exact / Keyword / Rubric / LLM-as-Judge) -> Crash-Safe JSONL | JSON-RPC 2.0 stdio MCP Server.',
         engineeringDecisions: [
           {
-            title: 'Custom Async Worker Pool over Celery',
-            decision: 'Implemented native Python asyncio queue management rather than heavy Redis/Celery queue dependencies.',
-            impact: 'Reduced container footprint by 85% and startup time from 12s to under 300ms.'
+            title: 'Zero-SDK JSON-RPC 2.0 MCP Server',
+            decision: 'Implemented the MCP stdio message loop and Pydantic validation directly without an SDK.',
+            impact: 'Provided full control over framing, error codes, and subprocess regression testing.'
           },
           {
-            title: 'Hierarchical Assertion Engine',
-            decision: 'Divided evaluation into deterministic checks (regex, JSON schema, substring) before invoking expensive LLM-as-a-judge evaluators.',
-            impact: 'Reduced total evaluation token cost by 64% while maintaining 99.2% failure detection accuracy.'
+            title: 'Crash-Safe Incremental JSONL Output',
+            decision: 'Flushed each evaluated record incrementally to JSONL instead of buffering in memory.',
+            impact: 'Preserved partial progress during long evaluation runs if interrupted.'
           }
         ],
-        implementationDetails: 'The core engine uses a clean pipeline pattern where each test case passes through an isolated evaluation context. Async execution is controlled via token bucket rate-limiters to satisfy model provider quotas.',
-        codeSnippet: {
-          language: 'python',
-          filename: 'eval_runner.py',
-          code: `class EvaluationRunner:
-    def __init__(self, model_adapter: BaseAdapter, metrics: List[BaseMetric]):
-        self.adapter = model_adapter
-        self.metrics = metrics
-        
-    async def evaluate_sample(self, sample: TestCase) -> EvalResult:
-        start_t = time.perf_counter()
-        response = await self.adapter.generate(sample.prompt)
-        latency = time.perf_counter() - start_t
-        
-        scores = {}
-        for metric in self.metrics:
-            scores[metric.name] = await metric.score(
-                prompt=sample.prompt,
-                response=response.text,
-                expected=sample.expected
-            )
-            
-        return EvalResult(
-            case_id=sample.id,
-            passed=all(s >= metric.threshold for metric, s in scores.items()),
-            scores=scores,
-            latency_ms=round(latency * 1000, 2)
-        )`
-        },
+        implementationDetails: 'Written in Python with asyncio, Pydantic, and Gemini integration, paired with a subprocess regression suite testing the stdio MCP server.',
         challenges: [
-          'Handling LLM-as-a-Judge non-determinism required calibrated temperature=0 sampling and structured JSON schema enforcement.',
-          'Preventing rate-limit throttling during batch benchmark runs without bottlenecking throughput.'
+          'Handling stdio line framing and clean shutdown signals in subprocess tests.',
+          'Calibrating rate-limit backoff so concurrent asyncio tasks do not thrash Gemini quotas.'
         ],
         results: [
-          { metric: 'Regression Detection Rate', value: '99.4%', context: 'Identified prompt degradation before staging release' },
-          { metric: 'Eval Execution Speed', value: '520 items/min', context: 'Parallel async benchmark processing' },
-          { metric: 'Token Cost Reduction', value: '-64%', context: 'Via tiered deterministic pre-filtering' }
+          { metric: 'Scorers', value: '4 modes', context: 'Exact, keyword, rubric & LLM-as-judge' },
+          { metric: 'MCP Protocol', value: 'No SDK', context: 'JSON-RPC 2.0 over stdio from scratch' },
+          { metric: 'Persistence', value: 'Crash-Safe', context: 'Incremental JSONL result logging' }
         ],
         lessonsLearned: [
-          'Deterministic heuristics should always guard non-deterministic AI evaluations.',
-          'Minimal framework footprints provide far superior long-term debuggability in critical production infrastructure.'
+          'Building JSON-RPC 2.0 over stdio from scratch clarifies every edge case in MCP tooling.',
+          'Incremental JSONL writes make async evaluation pipelines much safer to operate.'
         ]
       }
     },
     {
-      id: 'rag-career-platform',
+      id: 'career-advisor-aiml',
       number: '02',
-      title: 'RAG Career Intelligence Platform',
-      tagline: 'High-throughput retrieval-augmented search & grounded context engine',
+      title: 'Career Advisor: RAG Career Platform',
+      tagline: 'RAG career assistant with resume parsing, skill-gap scoring & MCP tools',
       category: 'aiml',
-      description: 'A retrieval-augmented application combining document ingestion, hybrid vector search (dense + BM25 sparse keyword), re-ranking, and grounded LLM response generation.',
-      technologies: ['FastAPI', 'RAG', 'Vector DB', 'LLM', 'Qdrant', 'Python'],
-      githubUrl: 'https://github.com/satyam-mishra/rag-career-platform',
-      liveUrl: 'https://rag-demo.satyam.dev',
+      description: 'Built a RAG career assistant with resume parsing, skill-gap scoring, roadmaps, and job search, secured with Firebase auth and per-user data isolation. Exposed tools via an MCP server and added a Groq/Gemini provider layer with retries; covered by 115 pytest tests.',
+      technologies: ['Python', 'FastAPI', 'ChromaDB', 'LangChain', 'React', 'TypeScript', 'Firebase', 'MCP'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/career-advisor',
       caseStudy: {
-        problem: 'Standard vector search using simple cosine similarity often misses exact technical keywords, skill acronyms, and experience context when matching complex engineering documents.',
+        problem: 'Generic LLM career advice lacks grounding in the user’s actual resume, target role requirements, and structured skill-gap analysis.',
         requirements: [
-          'Hybrid search combining dense vector embeddings (OpenAI text-embedding-3) with sparse BM25 lexical search',
-          'Cross-encoder re-ranking stage to score top 50 candidates down to top 5 hyper-relevant passages',
-          'Sub-250ms total query-to-answer latency SLA',
-          'Strict hallucination boundary enforcement with explicit source citation metadata'
+          'Resume parsing and semantic indexing in ChromaDB per authenticated user',
+          'Skill-gap scoring, personalized learning roadmaps, and job search workflows',
+          'Groq and Gemini provider layer with automatic retry handling',
+          'MCP tool exposure and full pytest test coverage'
         ],
-        architectureOverview: 'Query Input → HyDE Query Expansion → Parallel Sparse/Dense Vector Retrieval → Reciprocal Rank Fusion (RRF) → Cohere Cross-Encoder Reranker → Grounded Context Prompt Construction → Streamed Response.',
+        architectureOverview: 'Resume Upload -> Parser & Chunker -> ChromaDB Vector Store -> LangChain RAG Pipeline (Groq/Gemini) -> Skill-Gap Scorer & Roadmap Generator -> React UI / MCP Server.',
         engineeringDecisions: [
           {
-            title: 'Reciprocal Rank Fusion (RRF)',
-            decision: 'Fused dense vector similarity scores with BM25 keyword rankings using weighted RRF math rather than simple score addition.',
-            impact: 'Improved Mean Reciprocal Rank (MRR@10) from 0.68 to 0.91.'
+            title: 'Structured Skill-Gap Scoring',
+            decision: 'Combined retrieved resume context with explicit skill extraction before generating roadmaps.',
+            impact: 'Produced actionable, grounded gap analyses rather than generic career advice.'
           },
           {
-            title: 'Semantic Document Chunking',
-            decision: 'Replaced fixed-character chunking with AST and markdown-aware structural chunking.',
-            impact: 'Eliminated mid-sentence chunk splits and preserved full code/bullet context integrity.'
+            title: 'Dual Groq/Gemini Provider Layer',
+            decision: 'Built a retry-capable provider wrapper supporting both Groq and Gemini models.',
+            impact: 'Kept response generation reliable across model availability and quota limits.'
           }
         ],
-        implementationDetails: 'Built using FastAPI with asynchronous Qdrant vector DB queries. Implemented streaming SSE (Server-Sent Events) for real-time token delivery to the client interface.',
-        codeSnippet: {
-          language: 'python',
-          filename: 'hybrid_retriever.py',
-          code: `async def hybrid_retrieve(query: str, top_k: int = 5) -> List[DocumentChunk]:
-    # Run dense vector query & sparse BM25 query concurrently
-    dense_task = qdrant_client.search_async(collection="docs", query_vector=embed(query), limit=30)
-    sparse_task = bm25_index.search_async(query, limit=30)
-    
-    dense_hits, sparse_hits = await asyncio.gather(dense_task, sparse_task)
-    
-    # Reciprocal Rank Fusion algorithm
-    rrf_scores = defaultdict(float)
-    for rank, hit in enumerate(dense_hits):
-        rrf_scores[hit.id] += 1.0 / (60 + rank)
-    for rank, hit in enumerate(sparse_hits):
-        rrf_scores[hit.id] += 1.0 / (60 + rank)
-        
-    top_ids = sorted(rrf_scores.keys(), key=lambda k: rrf_scores[k], reverse=True)[:top_k]
-    return await fetch_chunks_by_ids(top_ids)`
-        },
+        implementationDetails: 'Built with Python, FastAPI, ChromaDB, LangChain, React, TypeScript, Firebase, and MCP, verified by 115 pytest tests.',
         challenges: [
-          'Balancing memory overhead during real-time cross-encoder re-ranking under spike concurrent user traffic.',
-          'Ensuring vector database index synchronization with continuous document streams.'
+          'Extracting clean structured skills from inconsistent PDF resume layouts.',
+          'Keeping retrieval scoped strictly to each user’s indexed resume documents.'
         ],
         results: [
-          { metric: 'Retrieval Precision (MRR@10)', value: '0.91', context: 'Up from 0.68 with basic vector search' },
-          { metric: 'P95 Latency', value: '185ms', context: 'Fully optimized stream delivery' },
-          { metric: 'Hallucination Mitigation', value: '99.1%', context: 'Grounded strict citation context' }
+          { metric: 'Test Coverage', value: '115 pytest', context: 'End-to-end backend & RAG tests' },
+          { metric: 'Data Isolation', value: 'Per-User', context: 'Firebase Auth + isolated retrieval' },
+          { metric: 'Tooling', value: 'MCP Server', context: 'Exposed RAG tools for agent clients' }
         ],
         lessonsLearned: [
-          'Hybrid search (dense + sparse) is almost always mandatory for technical document retrieval.',
-          'Re-ranking is the single highest-leverage optimization for RAG relevance.'
+          'Grounding roadmaps in extracted skill gaps drastically improves recommendation relevance.',
+          'Separating LLM provider retries from business logic keeps RAG pipelines testable.'
+        ]
+      }
+    },
+    {
+      id: 'claimsense',
+      number: '03',
+      title: 'ClaimSense: AI Claims Triage on a Lakehouse',
+      tagline: 'Bronze/Silver/Gold Delta Lakehouse & guarded LangGraph claims triage agent',
+      category: 'aiml',
+      description: 'Built a Bronze/Silver/Gold lakehouse that quarantines invalid records and reconciles every row (618 raw = 571 valid + 47 quarantined). Developed a LangGraph triage agent with guardrails (closed-set decisions, citation verification, prompt-injection isolation, human review), served via FastAPI and Streamlit.',
+      technologies: ['Databricks', 'Delta Lake', 'LangGraph', 'Groq', 'FastAPI', 'Streamlit', 'Pydantic'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/ClaimSense',
+      caseStudy: {
+        problem: 'Insurance claims data contains malformed records and unstructured text that can silently corrupt analytics or trick LLM triage agents via prompt injection.',
+        requirements: [
+          'Bronze/Silver/Gold Delta Lakehouse with strict schema validation and row-level reconciliation',
+          'Quarantine pipeline isolating invalid claims without silent data drops',
+          'LangGraph triage agent enforcing closed-set decisions, citation verification, and prompt-injection isolation',
+          'Human review workflow served via FastAPI and Streamlit'
+        ],
+        architectureOverview: 'Raw Claims -> Bronze Delta -> Silver Validation & Quarantine (571 valid + 47 quarantined) -> Gold Features -> Guarded LangGraph Agent (Groq) -> FastAPI & Streamlit.',
+        engineeringDecisions: [
+          {
+            title: 'Zero-Drop Row Reconciliation',
+            decision: 'Routed failed schema/quality records to a dedicated quarantine table and reconciled totals at every stage.',
+            impact: 'Accounted for 100% of ingested rows (618 raw = 571 valid + 47 quarantined).'
+          },
+          {
+            title: 'Multi-Layer Agent Guardrails',
+            decision: 'Enforced Pydantic closed-set decisions, citation verification, prompt-injection isolation, and human review routing.',
+            impact: 'Prevented hallucinated policy citations and unauthorized triage outcomes.'
+          }
+        ],
+        implementationDetails: 'Built on Databricks and Delta Lake with a LangGraph + Groq agent, Pydantic schemas, FastAPI backend, and Streamlit review UI.',
+        challenges: [
+          'Isolating untrusted claim text so injected instructions cannot override triage policy.',
+          'Ensuring every agent decision cites verifiable Gold-layer evidence.'
+        ],
+        results: [
+          { metric: 'Row Reconciliation', value: '618 / 618', context: '571 valid + 47 quarantined' },
+          { metric: 'Decision Safety', value: 'Closed-Set', context: 'Pydantic + citation verification' },
+          { metric: 'Review Workflow', value: 'Human-in-Loop', context: 'FastAPI + Streamlit interface' }
+        ],
+        lessonsLearned: [
+          'Data quality quarantine in the lakehouse is just as important as agent guardrails.',
+          'Closed-set schemas and citation checks make agent outputs auditable.'
+        ]
+      }
+    },
+    {
+      id: 'demandband',
+      number: '04',
+      title: 'DemandBand: Probabilistic Demand Forecasting',
+      tagline: 'Quantile p10-p90 forecasting on M5 Walmart data & cost-based inventory ordering',
+      category: 'aiml',
+      description: 'Forecast weekly demand as p10–p90 ranges on M5 Walmart data using a leakage-free rolling backtest; reduced MASE by 59.1% with 80.9% interval coverage. Converted forecasts into cost-based order quantities, cutting simulated cost by 17.6% vs median ordering; served via a Dockerized FastAPI service.',
+      technologies: ['Python', 'LightGBM', 'Keras', 'scikit-learn', 'FastAPI', 'Docker'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/probabilistic-demand-forecasting',
+      caseStudy: {
+        problem: 'Point forecasts hide demand uncertainty, leading to either costly stockouts or excess holding costs when translated directly into inventory orders.',
+        requirements: [
+          'Probabilistic p10-p90 weekly demand forecasting on M5 Walmart dataset',
+          'Strict leakage-free rolling backtest evaluation pipeline',
+          'Cost-based newsvendor/quantile order quantity optimization',
+          'Dockerized FastAPI inference service'
+        ],
+        architectureOverview: 'M5 Walmart Time Series -> Leakage-Free Feature Pipeline -> LightGBM & Keras Quantile Models (p10-p90) -> Cost-Based Order Optimizer -> Dockerized FastAPI.',
+        engineeringDecisions: [
+          {
+            title: 'Leakage-Free Rolling Backtest',
+            decision: 'Computed lag and rolling features strictly within each expanding/rolling forecast cutoff.',
+            impact: 'Eliminated future target leakage and produced trustworthy backtest metrics.'
+          },
+          {
+            title: 'Cost-Based Quantile Ordering',
+            decision: 'Mapped predicted p10-p90 distributions to asymmetric underage/overage cost-optimal quantities.',
+            impact: 'Cut simulated inventory cost by 17.6% compared to naive median ordering.'
+          }
+        ],
+        implementationDetails: 'Built with Python, LightGBM, Keras, scikit-learn, FastAPI, and Docker.',
+        challenges: [
+          'Maintaining calibrated 80% prediction intervals across intermittent demand SKUs.',
+          'Preventing subtle time-series feature leakage across rolling splits.'
+        ],
+        results: [
+          { metric: 'MASE Reduction', value: '-59.1%', context: 'Leakage-free rolling backtest' },
+          { metric: 'Interval Coverage', value: '80.9%', context: 'p10-p90 target calibration' },
+          { metric: 'Simulated Cost', value: '-17.6%', context: 'Compared to median ordering' }
+        ],
+        lessonsLearned: [
+          'Forecast accuracy only creates business value when coupled with the downstream cost function.',
+          'Strict temporal feature isolation is non-negotiable in time-series backtesting.'
+        ]
+      }
+    },
+    {
+      id: 'sms-to-json',
+      number: '05',
+      title: 'SMS-to-JSON: Fine-Tuned LLM for Bank Transaction Parsing',
+      tagline: 'QLoRA fine-tuned Qwen2.5-1.5B-Instruct for Indian bank/UPI SMS extraction',
+      category: 'aiml',
+      description: 'Fine-tuned Qwen2.5-1.5B-Instruct with QLoRA to parse Indian bank/UPI SMS into validated JSON, reaching 87.3% micro-F1 on held-out templates. Built a synthetic dataset with template-held-out and hand-written test sets; published the adapter on Hugging Face with a FastAPI demo.',
+      technologies: ['Python', 'PyTorch', 'Hugging Face (PEFT/TRL)', 'QLoRA', 'FastAPI'],
+      githubUrl: 'https://github.com/SatyamAnilkumarMishra/bank-sms-to-json-qlora',
+      caseStudy: {
+        problem: 'Indian bank and UPI transaction SMS messages vary wildly across banks and formats, making brittle regex parsers fail on unseen templates while large API LLMs are costly and slow.',
+        requirements: [
+          'Compact 1.5B open-weight model fine-tuned with QLoRA for structured JSON extraction',
+          'Synthetic dataset generation with strict template-held-out and hand-written evaluation splits',
+          'Schema-validated JSON output for amount, merchant, account, and transaction type',
+          'Published Hugging Face adapter paired with a FastAPI inference demo'
+        ],
+        architectureOverview: 'Synthetic + Hand-Written SMS Dataset -> QLoRA Fine-Tuning (Qwen2.5-1.5B-Instruct, PEFT/TRL) -> Template-Held-Out Eval -> Hugging Face Adapter + FastAPI Demo.',
+        engineeringDecisions: [
+          {
+            title: 'Template-Held-Out Evaluation Split',
+            decision: 'Evaluated generalization on completely unseen bank SMS templates and hand-written messages.',
+            impact: 'Verified true template generalization (87.3% micro-F1) rather than template memorization.'
+          },
+          {
+            title: 'QLoRA on Qwen2.5-1.5B-Instruct',
+            decision: 'Used 4-bit quantized LoRA adapters via PEFT/TRL instead of full fine-tuning.',
+            impact: 'Enabled fast training and lightweight adapter distribution on Hugging Face.'
+          }
+        ],
+        implementationDetails: 'Trained with PyTorch and Hugging Face PEFT/TRL using QLoRA on Qwen2.5-1.5B-Instruct, with a FastAPI demo serving validated JSON extractions.',
+        challenges: [
+          'Preventing synthetic data leakage across training and evaluation SMS formats.',
+          'Enforcing consistent JSON field formatting across noisy real-world UPI strings.'
+        ],
+        results: [
+          { metric: 'Held-Out Micro-F1', value: '87.3%', context: 'On unseen SMS templates' },
+          { metric: 'Base Model', value: 'Qwen2.5-1.5B', context: 'QLoRA adapter via PEFT/TRL' },
+          { metric: 'Deployment', value: 'HF + FastAPI', context: 'Published adapter & API demo' }
+        ],
+        lessonsLearned: [
+          'Template-held-out splits are essential when training on synthetic text datasets.',
+          'Small fine-tuned models outperform general-purpose prompts on narrow structured extraction tasks.'
         ]
       }
     }
