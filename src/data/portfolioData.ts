@@ -37,6 +37,7 @@ export interface TimelineItem {
   description: string;
   keyDeliverables: string[];
   techUsed: string[];
+  certificateUrl?: string;
 }
 
 export interface Article {
@@ -536,7 +537,8 @@ export const PORTFOLIO_DATA = {
         'Solved a hard parsing problem: many documents used non-standard font encoding, so plain text extraction failed. I parsed them into clean, structured JSON using PyMuPDF and fontTools.',
         'Wrote 53 pytest tests covering the rule engine and report generation, so the checks and reports stay reliable as the rules change.'
       ],
-      techUsed: ['Python', 'FastAPI', 'PyMuPDF', 'fontTools', 'pytest']
+      techUsed: ['Python', 'FastAPI', 'PyMuPDF', 'fontTools', 'pytest'],
+      certificateUrl: '/certificates/pureframe-labs.jpg'
     },
     {
       year: 'Feb 2026 - Mar 2026',
@@ -547,7 +549,8 @@ export const PORTFOLIO_DATA = {
         'Built FastAPI endpoints that integrate with third-party APIs, using async programming in Python and JavaScript.',
         'Gained hands-on exposure to CI/CD pipelines and Docker-based workflows.'
       ],
-      techUsed: ['Python', 'JavaScript', 'FastAPI', 'Docker', 'CI/CD']
+      techUsed: ['Python', 'JavaScript', 'FastAPI', 'Docker', 'CI/CD'],
+      certificateUrl: '/certificates/apexaiq.jpg'
     }
   ] as TimelineItem[],
 
